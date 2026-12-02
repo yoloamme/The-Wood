@@ -293,11 +293,11 @@ position = Vector2(1129, 614)
 
 [node name="Stone" parent="Decorations" unique_id=64569722 instance=ExtResource("8_8wcve")]
 z_index = -1
-position = Vector2(7533, 895)
+position = Vector2(7464, 895)
 
 [node name="Stone2" parent="Decorations" unique_id=1475756108 instance=ExtResource("8_8wcve")]
 z_index = -1
-position = Vector2(9767, 789)
+position = Vector2(5238, 841)
 
 [node name="Stone3" parent="Decorations" unique_id=1311104250 instance=ExtResource("8_8wcve")]
 z_index = -1
@@ -516,7 +516,7 @@ autoplay = &"Blink"
 position = Vector2(645, 779)
 
 [node name="Spider2" parent="." unique_id=119534519 instance=ExtResource("34_2e2jf")]
-position = Vector2(9860, 748)
+position = Vector2(9806, 800)
 show_attack_hint = false
 
 [node name="QuestUI" type="CanvasLayer" parent="." unique_id=1691017859]
