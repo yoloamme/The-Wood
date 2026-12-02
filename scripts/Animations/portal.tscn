@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dvuyw0mo52qj0"]
+
+[ext_resource type="Script" uid="uid://boup3grdp5w2a" path="res://scripts/Animations/portal.gd" id="1_e2sy6"]
+[ext_resource type="Texture2D" uid="uid://cvqjsnh746bn7" path="res://assets/animations/portal/portal0000.png" id="2_c408c"]
+[ext_resource type="Texture2D" uid="uid://dklt620l524fo" path="res://assets/animations/portal/portal0003.png" id="3_nkaur"]
+[ext_resource type="Texture2D" uid="uid://cmqsb0tpqx2qa" path="res://assets/animations/portal/portal0006.png" id="4_4b7dq"]
+[ext_resource type="Texture2D" uid="uid://dtguepw51mfyn" path="res://assets/animations/portal/portal0009.png" id="5_14ter"]
+[ext_resource type="Texture2D" uid="uid://bawox6pdrhoqf" path="res://assets/animations/portal/portal0012.png" id="6_ddwuw"]
+[ext_resource type="Texture2D" uid="uid://bg4g5378rgoqj" path="res://assets/animations/portal/portal0015.png" id="7_ggdek"]
+[ext_resource type="Texture2D" uid="uid://b2bfq5vt156cw" path="res://assets/animations/portal/portal0018.png" id="8_pf0o0"]
+[ext_resource type="Texture2D" uid="uid://c7bj3xthaddn4" path="res://assets/animations/portal/portal0021.png" id="9_wr0fk"]
+[ext_resource type="Texture2D" uid="uid://g84l0yt7syua" path="res://assets/animations/portal/portal0024.png" id="10_evmdd"]
+[ext_resource type="Texture2D" uid="uid://bjyngbsxa0grv" path="res://assets/animations/portal/portal0027.png" id="11_nkaur"]
+[ext_resource type="Texture2D" uid="uid://bwrfdml6evx0f" path="res://assets/animations/portal/portal0030.png" id="11_wcu56"]
+[ext_resource type="Texture2D" uid="uid://bo8u12arlybbj" path="res://assets/animations/portal/portal0033.png" id="12_yavyl"]
+[ext_resource type="Texture2D" uid="uid://br4kyrcu2akk6" path="res://assets/animations/portal/portal0036.png" id="13_pgry8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07sqp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_c408c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nkaur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4b7dq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_14ter")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ddwuw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ggdek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pf0o0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wr0fk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_evmdd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_nkaur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wcu56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_yavyl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_pgry8")
+}],
+"loop": 0,
+"name": &"portal_open",
+"speed": 5.0
+}]
+
+[node name="Portal" type="Node2D" unique_id=1900252060]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_e2sy6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1840111330]
+sprite_frames = SubResource("SpriteFrames_07sqp")
+animation = &"portal_open"
+autoplay = "portal_open"
+frame_progress = 0.591097
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

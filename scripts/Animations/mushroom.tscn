@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cin8ebw7ylko3"]
+
+[ext_resource type="Texture2D" uid="uid://bepf5h8vnj0oq" path="res://assets/mushroom_02.png" id="1_50emf"]
+
+[node name="Mushroom" type="Node2D" unique_id=1663593649]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1441124811]
+scale = Vector2(0.18359375, 0.16796875)
+texture = ExtResource("1_50emf")

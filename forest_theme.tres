@@ -1,0 +1,71 @@
+[gd_resource type="Theme" format=3 uid="uid://duojd3shd1jhj"]
+
+[ext_resource type="StyleBox" uid="uid://6woiir8kcjuq" path="res://green_button.tres" id="1_g34lb"]
+[ext_resource type="StyleBox" uid="uid://fomel2owfc44" path="res://panel.tres" id="1_hvtan"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ltog5"]
+content_margin_left = 15.0
+content_margin_right = 15.0
+bg_color = Color(0.4919774, 0.75477886, 0.43716466, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(3.308989e-07, 0.33334628, 0.03676217, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48880"]
+content_margin_left = 15.0
+content_margin_right = 15.0
+bg_color = Color(0.11719567, 0.21177351, 0.09736907, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.49019608, 0.7529412, 0.43529412, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cm6p8"]
+content_margin_left = 15.0
+content_margin_right = 15.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.792899, 0.629132, 0.5986782, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[resource]
+Button/colors/font_color = Color(0.49019608, 0.7529412, 0.43529412, 1)
+Button/colors/font_hover_color = Color(0.2, 1, 0, 1)
+Button/colors/font_pressed_color = Color(1, 0.1882353, 1, 1)
+Button/font_sizes/font_size = 16
+Button/styles/disabled = ExtResource("1_g34lb")
+Button/styles/hover = SubResource("StyleBoxFlat_ltog5")
+Button/styles/normal = SubResource("StyleBoxFlat_48880")
+Button/styles/pressed = SubResource("StyleBoxFlat_cm6p8")
+Label/constants/line_spacing = 3
+Label/font_sizes/font_size = 20
+Panel/styles/panel = ExtResource("1_hvtan")

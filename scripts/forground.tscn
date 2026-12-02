@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cmf8nhuwt8rk3"]
+
+[ext_resource type="Texture2D" uid="uid://ccvhm3msnb0vh" path="res://assets/bakground/foreground_foreset.png" id="1_i6fe4"]
+[ext_resource type="Texture2D" uid="uid://cajhveu7rvtly" path="res://assets/bakground/foreground_foreset_06.png" id="1_n1gmr"]
+[ext_resource type="Texture2D" uid="uid://b1xqoltqi30vt" path="res://assets/bakground/dead_03.png" id="3_n1gmr"]
+
+[node name="Forground" type="Parallax2D" unique_id=1502912595]
+scroll_scale = Vector2(1.2, 1)
+scroll_offset = Vector2(-22, -316)
+repeat_size = Vector2(4096, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1598730921]
+position = Vector2(-847, 790)
+scale = Vector2(1, 1.2583332)
+texture = ExtResource("1_i6fe4")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1968670692]
+position = Vector2(24, 462)
+scale = Vector2(1, 1.3296295)
+texture = ExtResource("1_n1gmr")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1545708858]
+position = Vector2(52, 1592.5676)
+scale = Vector2(1, 0.46442148)
+texture = ExtResource("3_n1gmr")

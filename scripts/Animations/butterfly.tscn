@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://kwl04w8tjiaq"]
+
+[ext_resource type="Texture2D" uid="uid://duek5s46rgss0" path="res://assets/animations/butterfly/pink/Butterfly_pink0000.png" id="1_ojjs1"]
+[ext_resource type="Texture2D" uid="uid://dw5oh14d0noh" path="res://assets/animations/butterfly/pink/Butterfly_pink0003.png" id="2_6tlud"]
+[ext_resource type="Texture2D" uid="uid://b7haidl8v2rsm" path="res://assets/animations/butterfly/pink/Butterfly_pink0006.png" id="3_ojjs1"]
+[ext_resource type="Texture2D" uid="uid://bapjsv1t32ewx" path="res://assets/animations/butterfly/pink/Butterfly_pink0009.png" id="3_u0v3c"]
+[ext_resource type="Texture2D" uid="uid://dxo8xtxcy7e8v" path="res://assets/animations/butterfly/pink/Butterfly_pink0012.png" id="4_7vkpl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_es03t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ojjs1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6tlud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ojjs1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u0v3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7vkpl")
+}],
+"loop": 1,
+"name": &"fly_pink",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_x7jj8"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ily8n"]
+resource_name = "movment"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 2, 2, 2, 2, 2, 2, 1),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 40, -0.16666667, -6.666667, 0.16666667, 6.666667, 80, -0.16666667, -5, 0.16666667, 5, 100, -0.16666667, -5, 0.16666667, 5, 140, -0.16666667, -4.166667, 0.16666667, 4.166667, 150, -0.16666667, -5, 0, 0, 130, -0.33333334, 3.3333335, 0, 0, 80, -0.16798863, 5.915294, 0.16333342, -5.7513723, 60, -0.33132204, 11.666667, 0, 0, 0, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 7, 8.007932, 8.987932, 10)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 2, 2, 2, 2, 2, 2, 1),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -40, -0.16666667, -1.6666667, 0.16666667, 1.6666667, 40, -0.16666667, -4.166667, 0.16666667, 4.166667, 0, -0.16666667, 5.8333335, 0.16666667, -5.8333335, -30, -0.16666667, 0, 0.16666667, 0, 10, -0.16666667, -6.666667, 0, 0, -20, -0.33333334, 5, 0, 0, 10, -0.16798863, -5.915294, 0.16333342, 5.7513723, 50, -0.33132204, -11.666667, 0, 0, 0, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 7, 8.007932, 8.987932, 10)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.033333335, 4.85, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_28tl8"]
+_data = {
+&"RESET": SubResource("Animation_x7jj8"),
+&"movment": SubResource("Animation_ily8n")
+}
+
+[node name="Butterfly_pink" type="Node2D" unique_id=791579716]
+scale = Vector2(0.2, 0.2)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1662209944]
+sprite_frames = SubResource("SpriteFrames_es03t")
+animation = &"fly_pink"
+autoplay = "fly_pink"
+frame = 4
+frame_progress = 0.12550035
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1388574920]
+root_node = NodePath("../AnimatedSprite2D")
+libraries/ = SubResource("AnimationLibrary_28tl8")
+autoplay = &"movment"

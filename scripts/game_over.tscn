@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dwvvo0jq2sqcm"]
+
+[ext_resource type="Script" uid="uid://daifr4c5o348x" path="res://scripts/game_over.gd" id="1_jxu8s"]
+[ext_resource type="Theme" uid="uid://dwtgl7nwyba3" path="res://dead.tres" id="2_5utyr"]
+[ext_resource type="AudioStream" uid="uid://bto5am33akxoq" path="res://audio/Game Over.ogg" id="3_22jqj"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1807030393]
+process_mode = 3
+script = ExtResource("1_jxu8s")
+
+[node name="Control" type="Control" parent="." unique_id=10952077]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1499496911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 0.50980395)
+
+[node name="Panel" type="Panel" parent="Control/ColorRect" unique_id=1565338541]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -90.0
+offset_right = 150.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/ColorRect/Panel" unique_id=375622782]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -29.0
+offset_right = 46.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="Control/ColorRect/Panel/VBoxContainer" unique_id=1956265837]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8982284, 0.00040935204, 0.00022486688, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+
+[node name="RestartButton" type="Button" parent="Control/ColorRect/Panel/VBoxContainer" unique_id=322070473]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("2_5utyr")
+text = "Restart"
+
+[node name="MenyButton" type="Button" parent="Control/ColorRect/Panel/VBoxContainer" unique_id=157722106]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("2_5utyr")
+text = "Meny"
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=1584803141]
+unique_name_in_owner = true
+stream = ExtResource("3_22jqj")
+
+[connection signal="pressed" from="Control/ColorRect/Panel/VBoxContainer/MenyButton" to="." method="_on_meny_button_pressed"]

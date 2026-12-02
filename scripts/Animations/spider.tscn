@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://dmt3jxa6p5rye"]
+
+[ext_resource type="Texture2D" uid="uid://cu7mxmmhlaufj" path="res://assets/animations/spider/atackk/spider20000.png" id="1_m4gd6"]
+[ext_resource type="Script" uid="uid://b8ujx6636nnm5" path="res://scripts/Animations/spider.gd" id="1_qpn3j"]
+[ext_resource type="Texture2D" uid="uid://ckk3hyjlphr0q" path="res://assets/animations/spider/atackk/spider20003.png" id="2_qpn3j"]
+[ext_resource type="Texture2D" uid="uid://dotug1621c1i7" path="res://assets/animations/spider/atackk/spider20006.png" id="3_m3gw2"]
+[ext_resource type="Texture2D" uid="uid://bq4sfy80r6gg8" path="res://assets/animations/spider/walking/walk0000.png" id="5_qb5di"]
+[ext_resource type="Texture2D" uid="uid://s8ptcgg14gw7" path="res://assets/animations/spider/walking/walk0003.png" id="6_a3ti0"]
+[ext_resource type="Texture2D" uid="uid://cu6ft542tmbyf" path="res://assets/animations/spider/walking/walk0006.png" id="7_v8wf7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_es03t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_m4gd6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qpn3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_m3gw2")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_qb5di")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_a3ti0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_v8wf7")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_07sqp"]
+radius = 253.14027
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qpn3j"]
+bg_color = Color(0.21732762, 0.5988649, 0.63967484, 0.4392157)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3gw2"]
+bg_color = Color(1, 0, 0.05882353, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07sqp"]
+size = Vector2(1500, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_es03t"]
+radius = 185.55861
+
+[node name="Spider" type="Area2D" unique_id=1535770945]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_qpn3j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=917425400]
+sprite_frames = SubResource("SpriteFrames_es03t")
+animation = &"attack"
+autoplay = "walking"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=71488873]
+shape = SubResource("CircleShape2D_07sqp")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1907912860]
+unique_name_in_owner = true
+offset_left = -26.0
+offset_top = -29.0
+offset_right = 51.0
+offset_bottom = -24.0
+theme_override_styles/background = SubResource("StyleBoxFlat_qpn3j")
+theme_override_styles/fill = SubResource("StyleBoxFlat_m3gw2")
+value = 100.0
+show_percentage = false
+
+[node name="DetactionArea" type="Area2D" parent="." unique_id=2023161026]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetactionArea" unique_id=1215445114]
+shape = SubResource("RectangleShape2D_07sqp")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=108454000]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1581580450]
+shape = SubResource("CircleShape2D_es03t")
+
+[connection signal="body_entered" from="DetactionArea" to="." method="_on_detaction_area_body_entered"]
+[connection signal="body_exited" from="DetactionArea" to="." method="_on_detaction_area_body_exited"]
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
+[connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]

@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://spxfc2fn1t72"]
+
+[ext_resource type="Texture2D" uid="uid://cf31ramsl4n5s" path="res://assets/tree_v02_withdoor.png" id="1_bgvh3"]
+[ext_resource type="Script" uid="uid://htwwobjnlv1h" path="res://scripts/magic_tree.gd" id="1_vsd4i"]
+[ext_resource type="Texture2D" uid="uid://cqkh1c2sly2ta" path="res://assets/animations/door/v002/bildruta0000.png" id="3_t6sn2"]
+[ext_resource type="Texture2D" uid="uid://bqi7rdr3pscgi" path="res://assets/animations/door/v002/bildruta0003.png" id="4_jdb3c"]
+[ext_resource type="Texture2D" uid="uid://bnuiqu2xdsnqq" path="res://assets/animations/door/v002/bildruta0006.png" id="5_qmbre"]
+[ext_resource type="Texture2D" uid="uid://c70034qaar6rj" path="res://assets/animations/door/v002/bildruta0009.png" id="6_ewhti"]
+[ext_resource type="Texture2D" uid="uid://dfygynixs7s42" path="res://assets/animations/door/v002/bildruta0012.png" id="7_i83ky"]
+[ext_resource type="Texture2D" uid="uid://dl3otepsu686y" path="res://assets/fire.png" id="7_oljvq"]
+[ext_resource type="AudioStream" uid="uid://byjlkwu3a7krs" path="res://audio/door.mp3" id="9_jdb3c"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_qv4wi"]
+a = Vector2(-266.5, 51)
+b = Vector2(-64.5, -56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_es03t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_t6sn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jdb3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qmbre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ewhti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_i83ky")
+}],
+"loop": 0,
+"name": &"open_door",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jdb3c"]
+radius = 47.0
+height = 224.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t6sn2"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_jdb3c"]
+offsets = PackedFloat32Array(0, 0.2962963, 0.5925926, 1)
+colors = PackedColorArray(0.8005198, 0.016966764, 0.67209685, 1, 0.21833208, 0.1291281, 0.310713, 1, 0.55217814, 0.0019955009, 0.7748041, 1, 1, 0.26666668, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_07sqp"]
+gradient = SubResource("Gradient_jdb3c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qmbre"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(25, 60, 0)
+direction = Vector3(-1, 0, 0)
+spread = 30.0
+initial_velocity_min = 100.0
+initial_velocity_max = 180.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.03
+scale_max = 0.099999994
+color = Color(1, 0.4745098, 1, 1)
+color_ramp = SubResource("GradientTexture1D_07sqp")
+
+[node name="MagicTree" type="Node2D" unique_id=823606379]
+script = ExtResource("1_vsd4i")
+
+[node name="Tree" type="Sprite2D" parent="." unique_id=945432210]
+texture = ExtResource("1_bgvh3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1680234579]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1835703587]
+position = Vector2(-126.5, 447)
+shape = SubResource("SegmentShape2D_qv4wi")
+
+[node name="Door" type="AnimatedSprite2D" parent="." unique_id=1159574270]
+unique_name_in_owner = true
+position = Vector2(-170, 247)
+sprite_frames = SubResource("SpriteFrames_es03t")
+animation = &"open_door"
+frame_progress = 1.0
+
+[node name="Interaction" type="Area2D" parent="." unique_id=360906011]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interaction" unique_id=304416779]
+visible = false
+position = Vector2(-168, 256)
+shape = SubResource("CapsuleShape2D_jdb3c")
+
+[node name="DoorLight" type="GPUParticles2D" parent="." unique_id=1125444493]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_t6sn2")
+position = Vector2(-174, 229)
+emitting = false
+amount = 250
+texture = ExtResource("7_oljvq")
+lifetime = 5.0
+trail_lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_qmbre")
+
+[node name="DoorSound" type="AudioStreamPlayer2D" parent="." unique_id=1307781223]
+stream = ExtResource("9_jdb3c")
+
+[node name="Label" type="Label" parent="." unique_id=1249109273]
+unique_name_in_owner = true
+offset_left = -366.0
+offset_top = 150.0
+offset_right = -258.0
+offset_bottom = 173.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "[E] Open Door"
