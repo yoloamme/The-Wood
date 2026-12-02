@@ -13,6 +13,8 @@ extends CharacterBody2D
 @onready var jump_sound: AudioStreamPlayer = %JumpSound
 @onready var push_sound: AudioStreamPlayer = %PushSound
 @onready var laugh_sound: AudioStreamPlayer = %LaughSound
+@onready var sword_sound: AudioStreamPlayer = %SwordSound
+
 @onready var sword_hitbox: Area2D = %SwordHitbox
 
 
@@ -147,6 +149,7 @@ func _on_jump_timer_timeout()->void:
 func attack() -> void:
 	is_attacking = true
 	animated_sprite.play("sword")
+	sword_sound.play()
 	
 	sword_hitbox.monitoring = true
 	

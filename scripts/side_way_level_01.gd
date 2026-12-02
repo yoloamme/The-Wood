@@ -7,12 +7,20 @@ extends Node2D
 
 @onready var intro_camera: Camera2D = %IntroCamera
 @onready var player_camera: Camera2D = $Player/Camera2D
+@onready var quest_label: Label = %QuestLabel
+@onready var controls_label: Label = %ControlsLabel
+
+@onready var portal_sound: AudioStreamPlayer = %PortalSound
+@onready var landing_sound: AudioStreamPlayer = %LandingSound
 
 func _ready() -> void:
+	quest_label.hide()
+	controls_label.hide()
 	intro_camera.make_current()
 	player.hide()
 	player.set_physics_process(false)
 	player.set_process_input(false)
+	
 	
 	player_intro.hide()
 	portal.hide()
@@ -21,15 +29,20 @@ func _ready() -> void:
 	
 	portal.show()
 	portal.get_node("AnimatedSprite2D").play("portal_open")
+	portal_sound.play()
 	
 	await get_tree().create_timer(0.3).timeout
 	player_intro.show()
 	player_intro.play("PlayerIntro")
 	
+	await get_tree().create_timer(0.6).timeout
+	landing_sound.play()
+	
 	await player_intro.animation_finished
 	
 	player_intro.hide()
 	player.show()
+	show_quest_text()
 	
 	var tween = create_tween()
 	tween.set_parallel(
@@ -54,7 +67,37 @@ func _ready() -> void:
 	
 	player.set_physics_process(true)
 	player.set_process_input(true)
+	
+	
 
 
 func _on_player_player_died() -> void:
 	$GameOver.show_game_over()
+	
+func show_quest_text() ->void:
+	quest_label.modulate.a = 0.0
+	controls_label.modulate.a = 0.0
+	
+	quest_label.show()
+	controls_label.show()
+	
+	
+	var tween = create_tween()
+	tween.tween_property(quest_label, "modulate:a", 1.0, 0.5)
+	await get_tree().create_timer(0.5).timeout
+	
+	var controls_tween = create_tween()
+	controls_tween.tween_property(controls_label, "modulate:a", 1.0, 0.5)
+	
+	await  controls_tween.finished
+	await get_tree().create_timer(3.0).timeout
+	
+	tween = create_tween()
+	tween.set_parallel(true)
+
+	tween.tween_property(quest_label, "modulate:a", 0.0, 0.8)
+	tween.tween_property(controls_label, "modulate:a", 0.0, 0.8)
+	
+	await tween.finished
+	quest_label.hide()
+	controls_label.hide()

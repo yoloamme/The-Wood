@@ -34,6 +34,10 @@
 [ext_resource type="AudioStream" uid="uid://kbshdye0qjuy" path="res://audio/piano.mp3" id="26_hwkdi"]
 [ext_resource type="PackedScene" uid="uid://dvuyw0mo52qj0" path="res://scripts/Animations/portal.tscn" id="27_34h3h"]
 [ext_resource type="PackedScene" uid="uid://dmt3jxa6p5rye" path="res://scripts/Animations/spider.tscn" id="34_2e2jf"]
+[ext_resource type="FontFile" uid="uid://df7ato1pa56nw" path="res://assets/bakground/PlayfairDisplay-Italic-VariableFont_wght.ttf" id="35_63pdf"]
+[ext_resource type="Theme" uid="uid://duojd3shd1jhj" path="res://forest_theme.tres" id="36_ucplc"]
+[ext_resource type="AudioStream" uid="uid://c1wm21jjjfxfd" path="res://audio/portal.mp3" id="37_40w5t"]
+[ext_resource type="AudioStream" uid="uid://dtmfpf0rw8rvd" path="res://audio/landing.mp3" id="38_6a0ew"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_es03t"]
 animations = [{
@@ -84,7 +88,7 @@ color_ramp = SubResource("GradientTexture1D_71rym")
 
 [sub_resource type="Animation" id="Animation_hwkdi"]
 resource_name = "Blink"
-length = 8.0
+length = 25.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -93,7 +97,7 @@ tracks/0/path = NodePath("Label:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5666667, 2.066667, 2.6, 3.1666667, 3.6666667, 4.166667, 4.666667, 5.166667),
+"times": PackedFloat32Array(0, 12.1, 12.6, 13.166667, 13.666668, 14.200001, 14.766667, 15.266667, 15.766667, 16.266666, 16.766666),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [false, true, false, true, false, true, false, true, false, true, false]
@@ -162,6 +166,9 @@ position = Vector2(5123, 823.99994)
 
 [node name="Plattform" parent="Plattformar" unique_id=604433791 instance=ExtResource("4_l5f2g")]
 position = Vector2(2431, 367)
+
+[node name="Plattform4" parent="Plattformar" unique_id=1228635616 instance=ExtResource("4_l5f2g")]
+position = Vector2(7568, 1011)
 
 [node name="MovingVPlattform2" parent="Plattformar" unique_id=1268003558 instance=ExtResource("8_0juoj")]
 position = Vector2(1694, 708)
@@ -286,7 +293,7 @@ position = Vector2(1129, 614)
 
 [node name="Stone" parent="Decorations" unique_id=64569722 instance=ExtResource("8_8wcve")]
 z_index = -1
-position = Vector2(5221, 800)
+position = Vector2(7533, 895)
 
 [node name="Stone2" parent="Decorations" unique_id=1475756108 instance=ExtResource("8_8wcve")]
 z_index = -1
@@ -472,9 +479,11 @@ flip_h = true
 [node name="ForesetSound" type="AudioStreamPlayer" parent="." unique_id=2103396111]
 stream = ExtResource("25_u1ugp")
 volume_db = -15.0
+autoplay = true
 
 [node name="BakgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1462580711]
 stream = ExtResource("26_hwkdi")
+autoplay = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=701097301]
 
@@ -485,21 +494,81 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -240.0
-offset_top = -238.0
-offset_right = -57.0
-offset_bottom = -171.0
+offset_left = -117.5
+offset_top = -187.0
+offset_right = 117.5
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 48
-text = "Press R"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 3
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("35_63pdf")
+theme_override_font_sizes/font_size = 25
+text = "Press [R] for giggles
+"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=166017246]
 libraries/ = SubResource("AnimationLibrary_r57xe")
 autoplay = &"Blink"
 
 [node name="Spider" parent="." unique_id=1535770945 instance=ExtResource("34_2e2jf")]
-position = Vector2(668, 778)
+position = Vector2(645, 779)
+
+[node name="Spider2" parent="." unique_id=119534519 instance=ExtResource("34_2e2jf")]
+position = Vector2(9860, 748)
+show_attack_hint = false
+
+[node name="QuestUI" type="CanvasLayer" parent="." unique_id=1691017859]
+
+[node name="QuestLabel" type="Label" parent="QuestUI" unique_id=38633026]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -238.0
+offset_top = -91.0
+offset_right = 250.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.08274969, 0.22643933, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0.69803923, 0, 1)
+theme_override_constants/line_spacing = 3
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("35_63pdf")
+theme_override_font_sizes/font_size = 50
+text = "Find The Magical Door"
+
+[node name="ControlsLabel" type="Label" parent="QuestUI" unique_id=238643472]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.859
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -404.0
+offset_top = 0.27996826
+offset_right = 336.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("36_ucplc")
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("35_63pdf")
+text = "A/D - Move left/ rigght                                                                  W - jump
+Space - Boost                                                                      E - Interact / Open doors
+Left Click - Attack                                                                   R - press for fun"
+
+[node name="PortalSound" type="AudioStreamPlayer" parent="." unique_id=145291314]
+unique_name_in_owner = true
+stream = ExtResource("37_40w5t")
+
+[node name="LandingSound" type="AudioStreamPlayer" parent="." unique_id=1425616584]
+unique_name_in_owner = true
+stream = ExtResource("38_6a0ew")
 
 [connection signal="player_died" from="Player" to="." method="_on_player_player_died"]
 

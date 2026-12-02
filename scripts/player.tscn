@@ -67,6 +67,7 @@
 [ext_resource type="Texture2D" uid="uid://dwsab0ymlsoih" path="res://assets/animations/sword/bildruta0009.png" id="62_5u7b2"]
 [ext_resource type="AudioStream" uid="uid://dkr51q8tjrtjg" path="res://audio/laugh.mp3" id="62_p8mv7"]
 [ext_resource type="Script" uid="uid://pw2xuk3tunus" path="res://scripts/camera_2d.gd" id="63_s6uct"]
+[ext_resource type="AudioStream" uid="uid://drserilvn1tfu" path="res://audio/SwordSound.mp3" id="68_ni20x"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_es03t"]
 animations = [{
@@ -341,6 +342,10 @@ stream = ExtResource("60_rlhqn")
 [node name="LaughSound" type="AudioStreamPlayer" parent="." unique_id=1024836273]
 unique_name_in_owner = true
 stream = ExtResource("62_p8mv7")
+
+[node name="SwordSound" type="AudioStreamPlayer" parent="." unique_id=1249431082]
+unique_name_in_owner = true
+stream = ExtResource("68_ni20x")
 
 [node name="SwordHitbox" type="Area2D" parent="." unique_id=1358872112]
 unique_name_in_owner = true

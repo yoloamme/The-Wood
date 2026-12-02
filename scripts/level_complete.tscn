@@ -143,7 +143,7 @@ text = "Main Menu
 stream = ExtResource("5_2crrk")
 autoplay = true
 
-[connection signal="pressed" from="Panel/NextLevelButton" to="." method="_on_next_level_button_pressed"]
 [connection signal="pressed" from="Panel/NextLevelButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Panel/NextLevelButton" to="." method="_on_next_level_button_pressed"]
 [connection signal="pressed" from="Panel/ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="Panel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

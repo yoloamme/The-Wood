@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://daifr4c5o348x" path="res://scripts/game_over.gd" id="1_jxu8s"]
 [ext_resource type="Theme" uid="uid://dwtgl7nwyba3" path="res://dead.tres" id="2_5utyr"]
+[ext_resource type="FontFile" uid="uid://df7ato1pa56nw" path="res://assets/bakground/PlayfairDisplay-Italic-VariableFont_wght.ttf" id="2_clqe5"]
 [ext_resource type="AudioStream" uid="uid://bto5am33akxoq" path="res://audio/Game Over.ogg" id="3_22jqj"]
 
 [node name="GameOver" type="CanvasLayer" unique_id=1807030393]
@@ -62,6 +63,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.8982284, 0.00040935204, 0.00022486688, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 6
+theme_override_fonts/font = ExtResource("2_clqe5")
 theme_override_font_sizes/font_size = 32
 text = "GAME OVER"
 

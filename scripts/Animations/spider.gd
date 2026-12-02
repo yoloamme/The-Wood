@@ -4,6 +4,7 @@ extends Area2D
 @export var speed := 50.0
 @export var chase_speed:=200
 @export var move_distance :=150.0
+@export var show_attack_hint := false
 
 var start_x := 0.0
 var direction := 1
@@ -12,6 +13,10 @@ var target: CharacterBody2D = null
 
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var attack_area: Area2D = %AttackArea
+@onready var attack_label: Label = %AttackLabel
+@onready var detection_sound: AudioStreamPlayer2D = %DetectionSound
+@onready var attack_sound: AudioStreamPlayer2D = %AttackSound
+
 
 var is_attacking := false
 
@@ -21,6 +26,7 @@ func _ready() -> void:
 	health_bar.max_value = max_health
 	health_bar.value = current_health
 	start_x = position.x
+	attack_label.hide()
 
 func take_damage(amount:int) -> void:
 	current_health -= amount
@@ -28,6 +34,8 @@ func take_damage(amount:int) -> void:
 	
 	if current_health <=0:
 		queue_free()
+
+
 
 
 func _process(delta: float) -> void:
@@ -56,11 +64,17 @@ func _process(delta: float) -> void:
 func _on_detaction_area_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		target = body
+		detection_sound.play()
+		
+		if show_attack_hint:
+			attack_label.show()
 
 
 func _on_detaction_area_body_exited(body: Node2D) -> void:
 	if body == target:
 		target = null
+		detection_sound.stop()
+		attack_label.hide()
 
 
 func attack_player(player:Node2D) ->void:
@@ -69,6 +83,7 @@ func attack_player(player:Node2D) ->void:
 		
 	is_attacking = true
 	$AnimatedSprite2D.play("attack")
+	attack_sound.play()
 	
 	await $AnimatedSprite2D.animation_finished
 	

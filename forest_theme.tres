@@ -2,6 +2,7 @@
 
 [ext_resource type="StyleBox" uid="uid://6woiir8kcjuq" path="res://green_button.tres" id="1_g34lb"]
 [ext_resource type="StyleBox" uid="uid://fomel2owfc44" path="res://panel.tres" id="1_hvtan"]
+[ext_resource type="FontFile" uid="uid://df7ato1pa56nw" path="res://assets/bakground/PlayfairDisplay-Italic-VariableFont_wght.ttf" id="3_ltog5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ltog5"]
 content_margin_left = 15.0
@@ -58,6 +59,7 @@ expand_margin_right = 10.0
 expand_margin_bottom = 10.0
 
 [resource]
+default_font = ExtResource("3_ltog5")
 Button/colors/font_color = Color(0.49019608, 0.7529412, 0.43529412, 1)
 Button/colors/font_hover_color = Color(0.2, 1, 0, 1)
 Button/colors/font_pressed_color = Color(1, 0.1882353, 1, 1)
