@@ -7,98 +7,34 @@ size = Vector2(1246, 237)
 
 [sub_resource type="Animation" id="Animation_jki41"]
 length = 0.033333335
-tracks/0/type = "bezier"
+tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D2:position:x")
+tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(-1.1444092e-05, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D2:position:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/2/type = "bezier"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CollisionShape2D3:position:x")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(81, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/3/type = "bezier"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("CollisionShape2D3:position:y")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(-188.5, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_gr7od"]
 resource_name = "moving_hortizontal"
-length = 4.0
+length = 6.0333333
 loop_mode = 1
-tracks/0/type = "bezier"
+tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D2:position:x")
+tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(1, 1, 2, 1, 1),
-"points": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 900, -0.33333334, -150, 0, 0, 900, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.5, 2, 2.5, 4)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D2:position:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(1, 1, 2, 1, 1),
-"points": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.33333334, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.5, 2, 2.5, 4)
-}
-tracks/2/type = "bezier"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CollisionShape2D3:position:x")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"handle_modes": PackedInt32Array(1, 1, 2, 1, 1),
-"points": PackedFloat32Array(67, 0, 0, 0, 0, 67, 0, 0, 0, 0, 967, -0.33333334, -150, 0, 0, 967, 0, 0, 0, 0, 67, 0, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.5, 2, 2.5, 4)
-}
-tracks/3/type = "bezier"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("CollisionShape2D3:position:y")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"handle_modes": PackedInt32Array(1, 1, 2, 1, 1),
-"points": PackedFloat32Array(-157.5, 0, 0, 0, 0, -157.5, 0, 0, 0, 0, -157.5, -0.33333334, 0, 0, 0, -157.5, 0, 0, 0, 0, -157.5, 0, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.5, 2, 2.5, 4)
+"times": PackedFloat32Array(0, 0.51, 2.8666666, 3.3666666, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(800, 0), Vector2(800, 0), Vector2(0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ptaa3"]
@@ -107,17 +43,18 @@ _data = {
 &"moving_hortizontal": SubResource("Animation_gr7od")
 }
 
-[node name="MovingHPlattform" type="AnimatableBody2D" unique_id=1268003558]
+[node name="MovingHPlattform" type="Node2D" unique_id=1748459388]
+
+[node name="MovingHPlattfor" type="AnimatableBody2D" parent="." unique_id=1268003558]
 scale = Vector2(0.5, 0.5)
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=689912903]
-position = Vector2(-1.1444092e-05, 0)
+[node name="Sprite2D2" type="Sprite2D" parent="MovingHPlattfor" unique_id=689912903]
 texture = ExtResource("2_ptaa3")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=43605591]
-position = Vector2(81, -188.5)
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="MovingHPlattfor" unique_id=43605591]
+position = Vector2(58, -134)
 shape = SubResource("RectangleShape2D_es03t")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=303672586]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingHPlattfor" unique_id=303672586]
 libraries/ = SubResource("AnimationLibrary_ptaa3")
 autoplay = &"moving_hortizontal"

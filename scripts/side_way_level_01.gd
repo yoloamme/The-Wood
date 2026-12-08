@@ -1,5 +1,6 @@
 extends Node2D
 
+@export var play_intro := false
 
 @onready var player: CharacterBody2D = $Player
 @onready var portal: Node2D = $Portal
@@ -16,6 +17,20 @@ extends Node2D
 func _ready() -> void:
 	quest_label.hide()
 	controls_label.hide()
+	
+	if not play_intro:
+		intro_camera.enabled = false
+		player_camera.make_current()
+		
+		player.show()
+		player.set_physics_process(true)
+		player.set_process_input(true)
+		
+		player_intro.hide()
+		portal.hide()
+		return
+	
+	intro_camera.enabled = true
 	intro_camera.make_current()
 	player.hide()
 	player.set_physics_process(false)

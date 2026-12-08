@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://p8weuphuolaj"]
+
+[ext_resource type="Texture2D" uid="uid://pxyry82v0hkb" path="res://assets/trheee.png" id="1_xkvud"]
+
+[node name="Trhee" type="StaticBody2D" unique_id=1808611140]
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1921020534]
+position = Vector2(-10.499977, 224.99994)
+scale = Vector2(0.5190104, 0.7907408)
+texture = ExtResource("1_xkvud")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1368324530]
+visible = false
+polygon = PackedVector2Array(-391, 1081, -305, 953, -268, 957, -243, 887, -192, 855, -157, 292, -278, 171, -396, 189, -418, 173, -317, 158, -367, 128, -260, 148, -168, 201, -122, 167, -77, -37, -150, -90, -156, -188, -14, -278, 80, -278, 169, -281, 364, -129, 278, -57, 75, -142, 40, 56, 132, 35, 116, 160, 42, 199, 116, 840, 188, 888, 272, 943, 311, 1035, 215, 986, 274, 1160, 9, 1184, -75, 969, -94, 1186, -349, 1202, -269, 1049)

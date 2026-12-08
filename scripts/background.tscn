@@ -11,8 +11,8 @@ repeat_times = 3
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=380458756]
 modulate = Color(0, 0.49411765, 0.21568628, 1)
-position = Vector2(2045, 1928)
-scale = Vector2(1, 0.82470703)
+position = Vector2(2045, 2303.25)
+scale = Vector2(1, 1.1911621)
 texture = ExtResource("1_v6ek8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1598730921]

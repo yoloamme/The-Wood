@@ -6,8 +6,8 @@ extends CharacterBody2D
 
 
 @export var speed:= 300
-@export var jump_velocity := -450.0
-@export var high_jump_velocity := -1000.0
+@export var jump_velocity := -650.0
+@export var high_jump_velocity := -850.0
 
 @onready var footsteps: AudioStreamPlayer = %Footsteps
 @onready var jump_sound: AudioStreamPlayer = %JumpSound
@@ -27,11 +27,16 @@ var preparing_jump := false
 var pending_jump_velocity := 0.0
 var was_in_air := false
 var is_pushing:= false
+var is_pushing_hard := false
 var pendning_animation = ""
 
 
 signal player_died
 
+func ready()-> void:
+	floor_snap_length = 8.0
+	platform_floor_layers = 1
+	platform_on_leave= CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("laugh"):
@@ -47,9 +52,13 @@ func _physics_process(delta: float) -> void:
 	
 	if is_on_floor() and not preparing_jump:
 		boost_count = 0 
+		pendning_animation = "jump"
 		
 	if Input.is_action_just_pressed("jump") and is_on_floor() and not preparing_jump:
-		start_jump(jump_velocity, "jump")
+		velocity.y = jump_velocity
+		animated_sprite.play("jump")
+		jump_sound.play()
+		was_in_air = true
 		
 	
 	elif Input.is_action_just_pressed("high_jump") and boost_count < 2 and not preparing_jump:
@@ -91,6 +100,11 @@ func _physics_process(delta: float) -> void:
 				body.apply_central_force(Vector2(push_direction * 1000.0, 0))
 				is_pushing = true
 				
+				if Input.is_action_just_pressed("push") and not is_pushing_hard:
+					body.apply_central_impulse(Vector2(push_direction*350.0,0))
+					animated_sprite.play("push")
+					
+					is_pushing = true
 				if not push_sound.playing:
 					push_sound.play()
 					
@@ -100,6 +114,8 @@ func _physics_process(delta: float) -> void:
 	if is_hurt:
 		pass
 	elif is_attacking:
+		pass
+	elif is_pushing_hard:
 		pass			
 	elif preparing_jump:
 		pass
@@ -129,7 +145,7 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.flip_h = velocity.x <0
 	
 	
-	if global_position.y > 1500:
+	if global_position.y > 2500:
 		player_died.emit()
 		set_physics_process(false)
 
@@ -178,3 +194,10 @@ func take_hit() ->void:
 		await get_tree().create_timer(0.08).timeout
 		
 	is_hurt = false 
+	
+func play_push_animaton()->void:
+	is_pushing_hard  = true
+	animated_sprite.play("push")
+	
+	await animated_sprite.animation_finished
+	is_pushing_hard = false

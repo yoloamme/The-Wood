@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bcf2eq8nj8g04"]
+
+[ext_resource type="Texture2D" uid="uid://biqlk6l20o6kr" path="res://assets/bakground/foreground_plattform_long_05.png" id="1_ka7b4"]
+
+[node name="Ground3" type="StaticBody2D" unique_id=1808611140]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1921020534]
+position = Vector2(-10.499977, 224.99994)
+scale = Vector2(0.5190104, 0.7907408)
+texture = ExtResource("1_ka7b4")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1368324530]
+visible = false
+polygon = PackedVector2Array(-1568, 228, -821, 353, 153, 408, 136, 629, 1256, 604, 1256, 700, 1297, 1009, -1455, 1026)

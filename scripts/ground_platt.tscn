@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dcj2des62rrxj" path="res://assets/bakground/foreground_plattform_long.png" id="1_laysg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_es03t"]
-size = Vector2(7.4919996, 6.9349995)
+size = Vector2(7.7939997, 6.9349995)
 
 [node name="GroundPlatt" type="StaticBody2D" unique_id=1808611140]
 
@@ -13,6 +13,6 @@ scale = Vector2(0.5190104, 0.7907408)
 texture = ExtResource("1_laysg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=491690237]
-position = Vector2(-29.000004, 104.999985)
+position = Vector2(8.750004, 104.999985)
 scale = Vector2(250, 50)
 shape = SubResource("RectangleShape2D_es03t")
