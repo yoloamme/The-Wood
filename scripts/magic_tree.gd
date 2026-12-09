@@ -19,19 +19,25 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var player_near := false
+	
 	for body in interaction.get_overlapping_bodies():
-		if body is CharacterBody2D:
+		if body.is_in_group("player"):
 			player_near = true
-			break
-	label.visible = player_near
-	if Input.is_action_just_pressed("door"):
-		for body in interaction.get_overlapping_bodies():
-			if body is CharacterBody2D:
-				if not door_opened:
-					open_door()
-				else:
+			
+		if door_opened:
+			label.text="[E] Enter"
+		elif body.has_key:
+			label.text="[E] Open"
+		else:
+			label.text = "You need Key"			
+
+		if Input.is_action_just_pressed("door"):
+				if door_opened:
 					enter_door()
-					break
+				elif body.has_key:
+					open_door()
+		break
+	label.visible = player_near
 					
 func open_door() -> void:
 	door_opened = true
@@ -41,5 +47,4 @@ func open_door() -> void:
 	door_light.emitting = true
 
 func enter_door() -> void:
-	print("jallarå")
 	get_tree().change_scene_to_file("res://scripts/level_complete.tscn")

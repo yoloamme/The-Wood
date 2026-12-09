@@ -284,7 +284,7 @@ script = ExtResource("1_qm0ti")
 unique_name_in_owner = true
 position = Vector2(-7, -44)
 sprite_frames = SubResource("SpriteFrames_es03t")
-animation = &"high_jump"
+animation = &"idle_01"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1863259842]
 visible = false

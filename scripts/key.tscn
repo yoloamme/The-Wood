@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dcpohvdo7t82"]
+
+[ext_resource type="Texture2D" uid="uid://bqnf1wwktjm0r" path="res://assets/animations/key/KeyGlow0000.png" id="1_dqboq"]
+[ext_resource type="Script" uid="uid://dj0hu6bk2p7jr" path="res://scripts/key.gd" id="1_yefcj"]
+[ext_resource type="Texture2D" uid="uid://5x1yfmxb37i6" path="res://assets/animations/key/KeyGlow0003.png" id="3_mmfdn"]
+[ext_resource type="Texture2D" uid="uid://dh1ynp88qrjv4" path="res://assets/animations/key/KeyGlow0006.png" id="4_meoj5"]
+[ext_resource type="Texture2D" uid="uid://dyga1824e1lre" path="res://assets/animations/key/KeyGlow0009.png" id="5_ww53g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_es03t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dqboq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mmfdn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_meoj5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ww53g")
+}],
+"loop": 1,
+"name": &"glowing",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_es03t"]
+size = Vector2(44, 96)
+
+[node name="Key" type="Area2D" unique_id=1756412460]
+script = ExtResource("1_yefcj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=411701040]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_es03t")
+animation = &"glowing"
+autoplay = "glowing"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543852946]
+position = Vector2(-1, 7)
+shape = SubResource("RectangleShape2D_es03t")
+
+[node name="Label" type="Label" parent="." unique_id=446970384]
+unique_name_in_owner = true
+offset_left = 22.0
+offset_top = -10.0
+offset_right = 130.0
+offset_bottom = 13.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/line_spacing = 3
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 16
+text = "[E] Pick up"

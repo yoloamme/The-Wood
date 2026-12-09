@@ -99,3 +99,8 @@ func attack_player(player:Node2D) ->void:
 func _on_attack_area_body_entered(body: Node2D) -> void:
 	if body.has_method("take_hit"):
 		attack_player(body)
+
+
+func _on_damage_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.take_hit()

@@ -59,7 +59,7 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_07sqp"]
-size = Vector2(2880, 20)
+size = Vector2(2892, 332)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_es03t"]
 radius = 244.03279
@@ -106,6 +106,7 @@ text = "[Left Click] Attack"
 [node name="DetactionArea" type="Area2D" parent="." unique_id=2023161026]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetactionArea" unique_id=1215445114]
+position = Vector2(-6, -50)
 shape = SubResource("RectangleShape2D_07sqp")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=108454000]
@@ -122,7 +123,14 @@ stream = ExtResource("8_v8wf7")
 unique_name_in_owner = true
 stream = ExtResource("8_a3ti0")
 
+[node name="DamageArea" type="Area2D" parent="." unique_id=553707578]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DamageArea" unique_id=1435214984]
+shape = SubResource("CircleShape2D_07sqp")
+
 [connection signal="body_entered" from="DetactionArea" to="." method="_on_detaction_area_body_entered"]
 [connection signal="body_exited" from="DetactionArea" to="." method="_on_detaction_area_body_exited"]
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]
+[connection signal="body_entered" from="DamageArea" to="." method="_on_damage_area_body_entered"]

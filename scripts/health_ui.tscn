@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cngtdqef8nckp"]
+
+[ext_resource type="Script" uid="uid://m4tayocreic3" path="res://scripts/health_ui.gd" id="1_todps"]
+[ext_resource type="Texture2D" uid="uid://d2pctearpip8l" path="res://assets/heart_full.png" id="2_miivo"]
+[ext_resource type="Texture2D" uid="uid://bbrrkgcnuip0s" path="res://assets/heart_halv.png" id="3_36xlp"]
+[ext_resource type="Texture2D" uid="uid://fmei7w0qlm5m" path="res://assets/heart_tomt.png" id="4_hq5a4"]
+[ext_resource type="Texture2D" uid="uid://djvorg7hpsegh" path="res://assets/Red_around.png" id="5_miivo"]
+
+[node name="HealthUI" type="CanvasLayer" unique_id=849855479 node_paths=PackedStringArray("damage_overlay")]
+script = ExtResource("1_todps")
+heart_full = ExtResource("2_miivo")
+heart_halv = ExtResource("3_36xlp")
+heart_tomt = ExtResource("4_hq5a4")
+damage_overlay = NodePath("DamageOverlay")
+
+[node name="Hearts" type="HBoxContainer" parent="." unique_id=1126811348]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Heart" type="TextureRect" parent="Hearts" unique_id=2041073355]
+layout_mode = 2
+texture = ExtResource("2_miivo")
+
+[node name="Heart2" type="TextureRect" parent="Hearts" unique_id=122589892]
+layout_mode = 2
+texture = ExtResource("2_miivo")
+
+[node name="Heart3" type="TextureRect" parent="Hearts" unique_id=590450468]
+layout_mode = 2
+texture = ExtResource("2_miivo")
+
+[node name="DamageOverlay" type="TextureRect" parent="." unique_id=1604533801]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("5_miivo")
+
+[node name="WarningTimer" type="Timer" parent="." unique_id=1977420574]
+unique_name_in_owner = true
+
+[connection signal="timeout" from="WarningTimer" to="." method="_on_warning_timer_timeout"]

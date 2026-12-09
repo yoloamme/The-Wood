@@ -39,8 +39,11 @@
 [ext_resource type="FontFile" uid="uid://df7ato1pa56nw" path="res://assets/bakground/PlayfairDisplay-Italic-VariableFont_wght.ttf" id="35_63pdf"]
 [ext_resource type="Theme" uid="uid://duojd3shd1jhj" path="res://forest_theme.tres" id="36_ucplc"]
 [ext_resource type="AudioStream" uid="uid://c1wm21jjjfxfd" path="res://audio/portal.mp3" id="37_40w5t"]
+[ext_resource type="Texture2D" uid="uid://cajhveu7rvtly" path="res://assets/bakground/foreground_foreset_06.png" id="37_u2q30"]
 [ext_resource type="AudioStream" uid="uid://dtmfpf0rw8rvd" path="res://audio/landing.mp3" id="38_6a0ew"]
 [ext_resource type="PackedScene" uid="uid://bxlk53njl1w3l" path="res://scripts/ground_2.tscn" id="39_6a0ew"]
+[ext_resource type="PackedScene" uid="uid://dcpohvdo7t82" path="res://scripts/key.tscn" id="42_dfsjo"]
+[ext_resource type="PackedScene" uid="uid://cngtdqef8nckp" path="res://scripts/health_ui.tscn" id="43_ghg0i"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_es03t"]
 animations = [{
@@ -70,27 +73,6 @@ animations = [{
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3msa7"]
 load_path = "res://.godot/imported/foreground_plattform_short_02.png-24887163ac3e854854c6f79324c0c64b.ctex"
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xrwxo"]
-blend_mode = 1
-
-[sub_resource type="Gradient" id="Gradient_ywhai"]
-offsets = PackedFloat32Array(0, 0.21132898, 0.40958604, 0.7254902, 1)
-colors = PackedColorArray(0.9490196, 0.68235296, 0, 1, 0.9882353, 0.9607843, 0, 1, 0.9503612, 1, 0.0263158, 1, 0.9490196, 1, 0, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_71rym"]
-gradient = SubResource("Gradient_ywhai")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_es03t"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(150, 80, 0)
-initial_velocity_min = 2.0
-initial_velocity_max = 8.0
-gravity = Vector3(0, 0, 0)
-scale_min = 0.08
-scale_max = 0.17999999
-color_ramp = SubResource("GradientTexture1D_71rym")
 
 [sub_resource type="Animation" id="Animation_hwkdi"]
 resource_name = "Blink"
@@ -130,8 +112,30 @@ _data = {
 &"RESET": SubResource("Animation_34h3h")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xrwxo"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_ywhai"]
+offsets = PackedFloat32Array(0, 0.21132898, 0.40958604, 0.7254902, 1)
+colors = PackedColorArray(0.9490196, 0.68235296, 0, 1, 0.9882353, 0.9607843, 0, 1, 0.9503612, 1, 0.0263158, 1, 0.9490196, 1, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_71rym"]
+gradient = SubResource("Gradient_ywhai")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_es03t"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(150, 80, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.08
+scale_max = 0.17999999
+color_ramp = SubResource("GradientTexture1D_71rym")
+
 [node name="SideWayLevel_01" type="Node2D" unique_id=1498431791]
 script = ExtResource("1_bkg8l")
+play_intro = true
 
 [node name="IntroCamera" type="Camera2D" parent="." unique_id=1442153902]
 unique_name_in_owner = true
@@ -140,6 +144,26 @@ zoom = Vector2(1.2, 1.2)
 
 [node name="Background" parent="." unique_id=1502912595 instance=ExtResource("2_bkg8l")]
 scroll_offset = Vector2(-4044, 283)
+
+[node name="Flower12" parent="." unique_id=631838177 instance=ExtResource("9_kaili")]
+position = Vector2(16033, 873)
+
+[node name="Sprite2D" parent="Flower12" index="0" unique_id=1585129822]
+modulate = Color(1, 0.96862745, 0.12941177, 1)
+position = Vector2(56.999878, -122.00003)
+rotation = 0.17293361
+scale = Vector2(0.16953123, 0.27587888)
+texture = ExtResource("37_u2q30")
+
+[node name="Flower13" parent="." unique_id=198558294 instance=ExtResource("9_kaili")]
+position = Vector2(16716, 992)
+
+[node name="Sprite2D" parent="Flower13" index="0" unique_id=1585129822]
+modulate = Color(1, 0.96862745, 0.12941177, 1)
+position = Vector2(56.999878, -122.00003)
+rotation = 0.17293361
+scale = Vector2(0.16953123, 0.27587888)
+texture = ExtResource("37_u2q30")
 
 [node name="Player" parent="." unique_id=456553615 instance=ExtResource("2_wetao")]
 z_index = 1
@@ -159,8 +183,11 @@ autoplay = "PlayerIntro"
 
 [node name="Grounds" type="Node2D" parent="." unique_id=969022997]
 
-[node name="Ground2" parent="Grounds" unique_id=1808611140 instance=ExtResource("39_6a0ew")]
-position = Vector2(13185, 875)
+[node name="GroundPlatt2" parent="Grounds" unique_id=1808611140 instance=ExtResource("5_7ad14")]
+position = Vector2(12788, 934)
+
+[node name="Ground2" parent="Grounds" unique_id=1882933968 instance=ExtResource("39_6a0ew")]
+position = Vector2(17167, 999)
 
 [node name="Ground3" parent="Grounds" unique_id=600524755 instance=ExtResource("19_3i57v")]
 position = Vector2(2833, 648)
@@ -176,6 +203,11 @@ scale = Vector2(0.6, 1)
 position = Vector2(10228, 887)
 scale = Vector2(-1, 1)
 
+[node name="Ground5" parent="Grounds" unique_id=296518012 instance=ExtResource("1_p0xd5")]
+position = Vector2(14775, 717)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
 [node name="Plattformar" type="Node2D" parent="." unique_id=1220192556]
 
 [node name="Plattform" parent="Plattformar" unique_id=604433791 instance=ExtResource("4_l5f2g")]
@@ -189,6 +221,15 @@ position = Vector2(0.28, -1)
 
 [node name="Plattform4" parent="Plattformar" unique_id=1228635616 instance=ExtResource("4_l5f2g")]
 position = Vector2(7675, 1174.9999)
+
+[node name="Plattform5" parent="Plattformar" unique_id=1100972214 instance=ExtResource("4_l5f2g")]
+position = Vector2(12394, 144.99988)
+
+[node name="Plattform6" parent="Plattformar" unique_id=1030041749 instance=ExtResource("4_l5f2g")]
+position = Vector2(12933.999, 425.99997)
+
+[node name="Plattform7" parent="Plattformar" unique_id=1379881823 instance=ExtResource("4_l5f2g")]
+position = Vector2(13485, 276)
 
 [node name="MovingVPlattform2" parent="Plattformar" unique_id=1268003558 instance=ExtResource("8_0juoj")]
 position = Vector2(4424, 1142)
@@ -204,14 +245,17 @@ texture = ExtResource("10_6hrd5")
 [node name="MovingHPlattform" parent="Plattformar" unique_id=1149660135 instance=ExtResource("14_5ps1j")]
 position = Vector2(6006, 799)
 
-[node name="MovingHPlattform2" parent="Plattformar" unique_id=1748459388 instance=ExtResource("14_5ps1j")]
+[node name="MovingHPlattform3" parent="Plattformar" unique_id=1748459388 instance=ExtResource("14_5ps1j")]
+position = Vector2(14402, 156)
+
+[node name="MovingHPlattform2" parent="Plattformar" unique_id=453257596 instance=ExtResource("14_5ps1j")]
 position = Vector2(7287, 1110)
 scale = Vector2(-1, 1)
 
-[node name="Sprite2D2" parent="Plattformar/MovingHPlattform2/MovingHPlattfor" parent_id_path=PackedInt32Array(1748459388, 1268003558) index="0" unique_id=689912903]
+[node name="Sprite2D2" parent="Plattformar/MovingHPlattform2/MovingHPlattfor" parent_id_path=PackedInt32Array(453257596, 1268003558) index="0" unique_id=689912903]
 texture = SubResource("CompressedTexture2D_3msa7")
 
-[node name="CollisionShape2D3" parent="Plattformar/MovingHPlattform2/MovingHPlattfor" parent_id_path=PackedInt32Array(1748459388, 1268003558) index="1" unique_id=43605591]
+[node name="CollisionShape2D3" parent="Plattformar/MovingHPlattform2/MovingHPlattfor" parent_id_path=PackedInt32Array(453257596, 1268003558) index="1" unique_id=43605591]
 position = Vector2(114, -134)
 
 [node name="Plattform2" parent="Plattformar" unique_id=119546638 instance=ExtResource("4_l5f2g")]
@@ -251,15 +295,105 @@ position = Vector2(581, 348.5)
 scale = Vector2(1, 0.91944456)
 texture = ExtResource("6_eepeh")
 
+[node name="MagicTree" parent="." unique_id=823606379 instance=ExtResource("20_71rym")]
+position = Vector2(18243, 397)
+
+[node name="Key" parent="." unique_id=1756412460 instance=ExtResource("42_dfsjo")]
+position = Vector2(12881, 773)
+scale = Vector2(0.5, 0.5)
+
 [node name="GameOver" parent="." unique_id=1807030393 instance=ExtResource("6_7rdgl")]
 visible = false
 
-[node name="MagicTree" parent="." unique_id=823606379 instance=ExtResource("20_71rym")]
-position = Vector2(14714, 263)
+[node name="UI" type="CanvasLayer" parent="." unique_id=701097301]
+
+[node name="Label" type="Label" parent="UI" unique_id=1536024385]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -117.5
+offset_top = -187.0
+offset_right = 117.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 3
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("35_63pdf")
+theme_override_font_sizes/font_size = 25
+text = "Press [R] for giggles
+"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=166017246]
+libraries/ = SubResource("AnimationLibrary_r57xe")
+autoplay = &"Blink"
+
+[node name="QuestUI" type="CanvasLayer" parent="." unique_id=1691017859]
+visible = false
+
+[node name="QuestLabel" type="Label" parent="QuestUI" unique_id=38633026]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -238.0
+offset_top = -91.0
+offset_right = 250.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.08274969, 0.22643933, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0.69803923, 0, 1)
+theme_override_constants/line_spacing = 3
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("35_63pdf")
+theme_override_font_sizes/font_size = 50
+text = "Find The Magical Door"
+
+[node name="ControlsLabel" type="Label" parent="QuestUI" unique_id=238643472]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.859
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -404.0
+offset_top = 0.27996826
+offset_right = 336.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("36_ucplc")
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("35_63pdf")
+text = "A/D - Move left/ rigght                                                                  W - jump
+Space - Boost                                                                      E - Interact / Open doors
+Left Click - Attack                                                                   R - press for fun"
+
+[node name="ForesetSound" type="AudioStreamPlayer" parent="." unique_id=2103396111]
+stream = ExtResource("25_u1ugp")
+volume_db = -15.0
+
+[node name="BakgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1462580711]
+stream = ExtResource("26_hwkdi")
+
+[node name="PortalSound" type="AudioStreamPlayer" parent="." unique_id=145291314]
+unique_name_in_owner = true
+stream = ExtResource("37_40w5t")
+
+[node name="LandingSound" type="AudioStreamPlayer" parent="." unique_id=1425616584]
+unique_name_in_owner = true
+stream = ExtResource("38_6a0ew")
 
 [node name="Decorations" type="Node2D" parent="." unique_id=1347951887]
 
-[node name="Flower5" parent="Decorations" unique_id=198558294 instance=ExtResource("9_kaili")]
+[node name="Flower5" parent="Decorations" unique_id=2000119470 instance=ExtResource("9_kaili")]
 position = Vector2(9679, 739)
 
 [node name="Mushroom3" parent="Decorations" unique_id=1663593649 instance=ExtResource("9_10xrc")]
@@ -306,17 +440,66 @@ scale = Vector2(0.1, 0.1)
 [node name="Butterfly2" parent="Decorations" unique_id=2003233720 instance=ExtResource("13_eepeh")]
 position = Vector2(1129, 614)
 
+[node name="Flower7" parent="Decorations" unique_id=1380661133 instance=ExtResource("9_kaili")]
+position = Vector2(10329, 1028)
+
+[node name="Mushroom11" parent="Decorations" unique_id=1386552538 instance=ExtResource("9_10xrc")]
+position = Vector2(14567, 708)
+
+[node name="Sprite2D" parent="Decorations/Mushroom11" index="0" unique_id=1441124811]
+texture = ExtResource("16_6hrd5")
+
+[node name="Mushroom12" parent="Decorations" unique_id=1124709020 instance=ExtResource("9_10xrc")]
+z_index = 2
+position = Vector2(15566.002, 714.00006)
+scale = Vector2(1.3, 1.3)
+
+[node name="Mushroom13" parent="Decorations" unique_id=930630707 instance=ExtResource("9_10xrc")]
+position = Vector2(14032, 729)
+
+[node name="Mushroom14" parent="Decorations" unique_id=1650488547 instance=ExtResource("9_10xrc")]
+position = Vector2(15971, 952)
+
+[node name="Flower8" parent="Decorations" unique_id=1666786866 instance=ExtResource("9_kaili")]
+position = Vector2(14072, 797)
+
+[node name="Sprite2D" parent="Decorations/Flower8" index="0" unique_id=1585129822]
+modulate = Color(1, 0.96862745, 0.12941177, 1)
+
+[node name="Flower9" parent="Decorations" unique_id=696018650 instance=ExtResource("9_kaili")]
+z_index = 3
+position = Vector2(15270.001, 775.00006)
+scale = Vector2(1.3, 1.3)
+
+[node name="Flower10" parent="Decorations" unique_id=508455484 instance=ExtResource("9_kaili")]
+position = Vector2(16874, 1286)
+
+[node name="Sprite2D" parent="Decorations/Flower10" index="0" unique_id=1585129822]
+modulate = Color(1, 0.60784316, 0.30588236, 1)
+position = Vector2(-672.99994, -213)
+
+[node name="Flower11" parent="Decorations" unique_id=1030696757 instance=ExtResource("9_kaili")]
+z_index = 1
+position = Vector2(17828, 883)
+
+[node name="Butterfly11" parent="Decorations" unique_id=279423155 instance=ExtResource("11_fwf0j")]
+position = Vector2(14003.999, 599)
+scale = Vector2(0.1, 0.1)
+
+[node name="Butterfly12" parent="Decorations" unique_id=2070910772 instance=ExtResource("13_eepeh")]
+position = Vector2(15986.999, 667)
+
 [node name="Stone" parent="Decorations" unique_id=64569722 instance=ExtResource("8_8wcve")]
 z_index = -1
 position = Vector2(9259, 676)
 
 [node name="Stone2" parent="Decorations" unique_id=1475756108 instance=ExtResource("8_8wcve")]
 z_index = -1
-position = Vector2(12065, 812)
+position = Vector2(14345, 738)
 
 [node name="Stone3" parent="Decorations" unique_id=1311104250 instance=ExtResource("8_8wcve")]
 z_index = -1
-position = Vector2(-186, 774)
+position = Vector2(-195, 764)
 
 [node name="Butterfly3" parent="Decorations" unique_id=1985211716 instance=ExtResource("11_fwf0j")]
 position = Vector2(3791, 1183)
@@ -356,6 +539,30 @@ texture = ExtResource("18_71i6n")
 lifetime = 5.0
 process_material = SubResource("ParticleProcessMaterial_es03t")
 
+[node name="FireFlys12" type="GPUParticles2D" parent="Decorations" unique_id=427867466]
+material = SubResource("CanvasItemMaterial_xrwxo")
+position = Vector2(15590, 697)
+amount = 12
+texture = ExtResource("18_71i6n")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
+[node name="FireFlys13" type="GPUParticles2D" parent="Decorations" unique_id=1922913994]
+material = SubResource("CanvasItemMaterial_xrwxo")
+position = Vector2(17386, 761)
+amount = 12
+texture = ExtResource("18_71i6n")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
+[node name="FireFlys14" type="GPUParticles2D" parent="Decorations" unique_id=1173566194]
+material = SubResource("CanvasItemMaterial_xrwxo")
+position = Vector2(17025, 1073)
+amount = 12
+texture = ExtResource("18_71i6n")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
 [node name="FireFlys5" type="GPUParticles2D" parent="Decorations" unique_id=1138926239]
 material = SubResource("CanvasItemMaterial_xrwxo")
 position = Vector2(-368, 628)
@@ -381,6 +588,9 @@ position = Vector2(1843, 748)
 [node name="ButteflyYellow2" parent="Decorations" unique_id=512129364 instance=ExtResource("19_ywhai")]
 position = Vector2(5090, 568)
 
+[node name="ButteflyYellow11" parent="Decorations" unique_id=379503227 instance=ExtResource("19_ywhai")]
+position = Vector2(15599, 542)
+
 [node name="ButteflyYellow3" parent="Decorations" unique_id=1098008270 instance=ExtResource("19_ywhai")]
 position = Vector2(656, 666.99994)
 scale = Vector2(0.008, 0.008)
@@ -389,8 +599,16 @@ scale = Vector2(0.008, 0.008)
 position = Vector2(7209, 621.00006)
 scale = Vector2(0.3, 0.3)
 
+[node name="ButteflyYellow7" parent="Decorations" unique_id=1277525359 instance=ExtResource("19_ywhai")]
+position = Vector2(12399, 643.00006)
+scale = Vector2(0.3, 0.3)
+
 [node name="Butterfly4" parent="Decorations" unique_id=1138749784 instance=ExtResource("11_fwf0j")]
 position = Vector2(4695, 610.99994)
+scale = Vector2(0.1, 0.1)
+
+[node name="Butterfly10" parent="Decorations" unique_id=395036481 instance=ExtResource("11_fwf0j")]
+position = Vector2(8410, 624)
 scale = Vector2(0.1, 0.1)
 
 [node name="Butterfly5" parent="Decorations" unique_id=104162625 instance=ExtResource("13_eepeh")]
@@ -424,6 +642,14 @@ texture = ExtResource("18_71i6n")
 lifetime = 5.0
 process_material = SubResource("ParticleProcessMaterial_es03t")
 
+[node name="FireFlys15" type="GPUParticles2D" parent="Decorations" unique_id=105120763]
+material = SubResource("CanvasItemMaterial_xrwxo")
+position = Vector2(4831, 739)
+amount = 12
+texture = ExtResource("18_71i6n")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
 [node name="Mushroom5" parent="Decorations" unique_id=1722235889 instance=ExtResource("9_10xrc")]
 z_index = 2
 position = Vector2(5407, 690)
@@ -433,7 +659,7 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("23_u1ugp")
 
 [node name="Mushroom6" parent="Decorations" unique_id=1190425311 instance=ExtResource("9_10xrc")]
-position = Vector2(5539, 701)
+position = Vector2(8782, 671)
 
 [node name="Mushroom7" parent="Decorations" unique_id=1089441817 instance=ExtResource("9_10xrc")]
 process_physics_priority = 1
@@ -490,14 +716,14 @@ process_material = SubResource("ParticleProcessMaterial_es03t")
 
 [node name="FireFlys11" type="GPUParticles2D" parent="Decorations" unique_id=702466838]
 material = SubResource("CanvasItemMaterial_xrwxo")
-position = Vector2(13385, 651)
+position = Vector2(12816, 300)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
 process_material = SubResource("ParticleProcessMaterial_es03t")
 
 [node name="Butterfly8" parent="Decorations" unique_id=493535685 instance=ExtResource("13_eepeh")]
-position = Vector2(13643, 508.99997)
+position = Vector2(11518, 439.00006)
 
 [node name="Butterfly9" parent="Decorations" unique_id=1331048122 instance=ExtResource("13_eepeh")]
 position = Vector2(12825, 775.99994)
@@ -505,114 +731,71 @@ position = Vector2(12825, 775.99994)
 [node name="AnimatedSprite2D" parent="Decorations/Butterfly9" index="0" unique_id=1662209944]
 modulate = Color(1, 1, 0.36078432, 1)
 
+[node name="Butterfly13" parent="Decorations" unique_id=2062857695 instance=ExtResource("13_eepeh")]
+position = Vector2(17433, 592)
+scale = Vector2(0.1, 0.1)
+
+[node name="AnimatedSprite2D" parent="Decorations/Butterfly13" index="0" unique_id=1662209944]
+modulate = Color(1, 1, 0.36078432, 1)
+flip_h = true
+
 [node name="ButteflyYellow6" parent="Decorations" unique_id=2083228988 instance=ExtResource("19_ywhai")]
 position = Vector2(9311, 560)
 
-[node name="AnimatedSprite2D" parent="Decorations/ButteflyYellow6" index="0" unique_id=1662209944]
+[node name="ButteflyYellow8" parent="Decorations" unique_id=1243019697 instance=ExtResource("19_ywhai")]
+position = Vector2(11011, 786)
+
+[node name="AnimatedSprite2D" parent="Decorations/ButteflyYellow8" index="0" unique_id=1662209944]
 modulate = Color(5.4869056e-06, 0.6556997, 0.82157165, 1)
 
+[node name="ButteflyYellow10" parent="Decorations" unique_id=703709125 instance=ExtResource("19_ywhai")]
+position = Vector2(12974, 77.00006)
+
+[node name="AnimatedSprite2D" parent="Decorations/ButteflyYellow10" index="0" unique_id=1662209944]
+modulate = Color(5.4869056e-06, 0.6556997, 0.82157165, 1)
+
+[node name="ButteflyYellow9" parent="Decorations" unique_id=1474718369 instance=ExtResource("19_ywhai")]
+position = Vector2(12993, 541)
+
+[node name="AnimatedSprite2D" parent="Decorations/ButteflyYellow9" index="0" unique_id=1662209944]
+modulate = Color(1, 0.26666668, 1, 1)
+flip_h = true
+
 [node name="Butterfly_pink" parent="Decorations" unique_id=954744363 instance=ExtResource("11_fwf0j")]
-position = Vector2(5158, 627)
+position = Vector2(9486, 379)
 
 [node name="AnimatedSprite2D" parent="Decorations/Butterfly_pink" index="0" unique_id=1662209944]
 modulate = Color(1, 1, 0.58431375, 1)
+frame = 0
+frame_progress = 0.35403752
+
+[node name="Butterfly_pink2" parent="Decorations" unique_id=2021499514 instance=ExtResource("11_fwf0j")]
+position = Vector2(4034, 997)
+
+[node name="AnimatedSprite2D" parent="Decorations/Butterfly_pink2" index="0" unique_id=1662209944]
+modulate = Color(1, 1, 0.58431375, 1)
 flip_h = true
 
-[node name="ForesetSound" type="AudioStreamPlayer" parent="." unique_id=2103396111]
-stream = ExtResource("25_u1ugp")
-volume_db = -15.0
-
-[node name="BakgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1462580711]
-stream = ExtResource("26_hwkdi")
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=701097301]
-
-[node name="Label" type="Label" parent="UI" unique_id=1536024385]
-visible = false
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -117.5
-offset_top = -187.0
-offset_right = 117.5
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/line_spacing = 3
-theme_override_constants/outline_size = 20
-theme_override_fonts/font = ExtResource("35_63pdf")
-theme_override_font_sizes/font_size = 25
-text = "Press [R] for giggles
-"
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=166017246]
-libraries/ = SubResource("AnimationLibrary_r57xe")
-autoplay = &"Blink"
-
-[node name="Spider" parent="." unique_id=1535770945 instance=ExtResource("34_2e2jf")]
+[node name="Spider" parent="Decorations" unique_id=1535770945 instance=ExtResource("34_2e2jf")]
 position = Vector2(3872, 1091)
 
-[node name="Spider2" parent="." unique_id=119534519 instance=ExtResource("34_2e2jf")]
+[node name="Spider2" parent="Decorations" unique_id=119534519 instance=ExtResource("34_2e2jf")]
 position = Vector2(3135, 1107)
 show_attack_hint = false
 
-[node name="QuestUI" type="CanvasLayer" parent="." unique_id=1691017859]
-visible = false
+[node name="Spider3" parent="Decorations" unique_id=1482479513 instance=ExtResource("34_2e2jf")]
+position = Vector2(13372, 807)
 
-[node name="QuestLabel" type="Label" parent="QuestUI" unique_id=38633026]
-unique_name_in_owner = true
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -238.0
-offset_top = -91.0
-offset_right = 250.0
-offset_bottom = -23.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.08274969, 0.22643933, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0.69803923, 0, 1)
-theme_override_constants/line_spacing = 3
-theme_override_constants/outline_size = 15
-theme_override_fonts/font = ExtResource("35_63pdf")
-theme_override_font_sizes/font_size = 50
-text = "Find The Magical Door"
+[node name="Spider4" parent="Decorations" unique_id=252895244 instance=ExtResource("34_2e2jf")]
+position = Vector2(12209, 824)
+show_attack_hint = false
 
-[node name="ControlsLabel" type="Label" parent="QuestUI" unique_id=238643472]
-unique_name_in_owner = true
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.859
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -404.0
-offset_top = 0.27996826
-offset_right = 336.0
-grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("36_ucplc")
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("35_63pdf")
-text = "A/D - Move left/ rigght                                                                  W - jump
-Space - Boost                                                                      E - Interact / Open doors
-Left Click - Attack                                                                   R - press for fun"
-
-[node name="PortalSound" type="AudioStreamPlayer" parent="." unique_id=145291314]
-unique_name_in_owner = true
-stream = ExtResource("37_40w5t")
-
-[node name="LandingSound" type="AudioStreamPlayer" parent="." unique_id=1425616584]
-unique_name_in_owner = true
-stream = ExtResource("38_6a0ew")
+[node name="HealthUI" parent="." unique_id=849855479 instance=ExtResource("43_ghg0i")]
 
 [connection signal="player_died" from="Player" to="." method="_on_player_player_died"]
 
+[editable path="Flower12"]
+[editable path="Flower13"]
 [editable path="Player"]
 [editable path="Plattformar/Plattform"]
 [editable path="Plattformar/MovingVPlattform3"]
@@ -622,6 +805,9 @@ stream = ExtResource("38_6a0ew")
 [editable path="Decorations/Mushroom3"]
 [editable path="Decorations/Flower"]
 [editable path="Decorations/Flower4"]
+[editable path="Decorations/Mushroom11"]
+[editable path="Decorations/Flower8"]
+[editable path="Decorations/Flower10"]
 [editable path="Decorations/Butterfly3"]
 [editable path="Decorations/Butterfly5"]
 [editable path="Decorations/Flower6"]
@@ -631,5 +817,10 @@ stream = ExtResource("38_6a0ew")
 [editable path="Decorations/Butterfly7"]
 [editable path="Decorations/ButteflyYellow5"]
 [editable path="Decorations/Butterfly9"]
+[editable path="Decorations/Butterfly13"]
 [editable path="Decorations/ButteflyYellow6"]
+[editable path="Decorations/ButteflyYellow8"]
+[editable path="Decorations/ButteflyYellow10"]
+[editable path="Decorations/ButteflyYellow9"]
 [editable path="Decorations/Butterfly_pink"]
+[editable path="Decorations/Butterfly_pink2"]

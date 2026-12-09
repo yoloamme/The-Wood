@@ -8,6 +8,9 @@ extends CharacterBody2D
 @export var speed:= 300
 @export var jump_velocity := -650.0
 @export var high_jump_velocity := -850.0
+@export var max_health := 6
+
+
 
 @onready var footsteps: AudioStreamPlayer = %Footsteps
 @onready var jump_sound: AudioStreamPlayer = %JumpSound
@@ -23,6 +26,10 @@ var is_hurt :=false
 var gravity := 980.0
 var boost_count := 0
 
+var health:= 6
+var heal_delay := 5.0
+var heal_timer := 0.0
+
 var preparing_jump := false
 var pending_jump_velocity := 0.0
 var was_in_air := false
@@ -30,15 +37,28 @@ var is_pushing:= false
 var is_pushing_hard := false
 var pendning_animation = ""
 
+var has_key :=false
+
 
 signal player_died
+signal health_changed(current_health:int)
 
-func ready()-> void:
+func _ready()-> void:
+	add_to_group("player")
+	print("player group", get_groups())
 	floor_snap_length = 8.0
 	platform_floor_layers = 1
 	platform_on_leave= CharacterBody2D.PLATFORM_ON_LEAVE_DO_NOTHING
 
 func _physics_process(delta: float) -> void:
+	if health < max_health and health > 0:
+		heal_timer += delta
+		
+		if heal_timer >= heal_delay:
+			health += 1
+			health_changed.emit(health)
+			heal_timer = heal_delay - 1.0
+			
 	if Input.is_action_just_pressed("laugh"):
 		laugh_sound.play()
 		
@@ -103,6 +123,7 @@ func _physics_process(delta: float) -> void:
 				if Input.is_action_just_pressed("push") and not is_pushing_hard:
 					body.apply_central_impulse(Vector2(push_direction*350.0,0))
 					animated_sprite.play("push")
+					push_sound.play()
 					
 					is_pushing = true
 				if not push_sound.playing:
@@ -183,6 +204,13 @@ func take_hit() ->void:
 		return
 		
 	is_hurt = true
+	health -=1
+	heal_timer = 0.0
+	health_changed.emit(health)
+	if health <=0:
+		player_died.emit()
+		set_physics_process(false)
+		return
 	
 	$Camera2D.shake()
 	

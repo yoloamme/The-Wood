@@ -9,7 +9,7 @@
 scroll_scale = Vector2(1.2, 1)
 scroll_offset = Vector2(-22, -531)
 repeat_size = Vector2(4096, 0)
-repeat_times = 8
+repeat_times = 25
 ignore_camera_scroll = true
 script = ExtResource("1_rh2um")
 
