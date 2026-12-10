@@ -6,9 +6,9 @@ extends CharacterBody2D
 
 
 @export var speed:= 300
-@export var jump_velocity := -650.0
-@export var high_jump_velocity := -850.0
-@export var max_health := 6
+@export var jump_velocity := -600.0
+@export var high_jump_velocity := -750.0
+@export var max_health := 6.0
 
 
 
@@ -26,7 +26,7 @@ var is_hurt :=false
 var gravity := 980.0
 var boost_count := 0
 
-var health:= 6
+var health:= 6.0
 var heal_delay := 5.0
 var heal_timer := 0.0
 
@@ -41,7 +41,7 @@ var has_key :=false
 
 
 signal player_died
-signal health_changed(current_health:int)
+signal health_changed(current_health:float)
 
 func _ready()-> void:
 	add_to_group("player")
@@ -68,11 +68,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y +=gravity * delta
 	
 	is_pushing = false
-	
-	
-	if is_on_floor() and not preparing_jump:
-		boost_count = 0 
-		pendning_animation = "jump"
+
 		
 	if Input.is_action_just_pressed("jump") and is_on_floor() and not preparing_jump:
 		velocity.y = jump_velocity
@@ -81,7 +77,7 @@ func _physics_process(delta: float) -> void:
 		was_in_air = true
 		
 	
-	elif Input.is_action_just_pressed("high_jump") and boost_count < 2 and not preparing_jump:
+	elif Input.is_action_just_pressed("high_jump") and boost_count < 1 and not preparing_jump:
 		boost_count += 1
 		start_jump(high_jump_velocity, "high_jump")
 		
@@ -94,7 +90,9 @@ func _physics_process(delta: float) -> void:
 
 
 	move_and_slide()
-	
+	if is_on_floor() and was_in_air:
+		boost_count=0
+		pendning_animation = "jump"
 	var is_walking :bool = (
 		is_on_floor()
 		and abs(velocity.x) > 0.1
@@ -204,7 +202,7 @@ func take_hit() ->void:
 		return
 		
 	is_hurt = true
-	health -=1
+	health -=0.5
 	heal_timer = 0.0
 	health_changed.emit(health)
 	if health <=0:

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://5x1yfmxb37i6" path="res://assets/animations/key/KeyGlow0003.png" id="3_mmfdn"]
 [ext_resource type="Texture2D" uid="uid://dh1ynp88qrjv4" path="res://assets/animations/key/KeyGlow0006.png" id="4_meoj5"]
 [ext_resource type="Texture2D" uid="uid://dyga1824e1lre" path="res://assets/animations/key/KeyGlow0009.png" id="5_ww53g"]
+[ext_resource type="AudioStream" uid="uid://batkwvxqou3p4" path="res://audio/got key.mp3" id="6_meoj5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_es03t"]
 animations = [{
@@ -54,3 +55,7 @@ theme_override_constants/line_spacing = 3
 theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 16
 text = "[E] Pick up"
+
+[node name="KeySound" type="AudioStreamPlayer2D" parent="." unique_id=1218981234]
+unique_name_in_owner = true
+stream = ExtResource("6_meoj5")

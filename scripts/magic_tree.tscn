@@ -9,10 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://dfygynixs7s42" path="res://assets/animations/door/v002/bildruta0012.png" id="7_i83ky"]
 [ext_resource type="Texture2D" uid="uid://dl3otepsu686y" path="res://assets/fire.png" id="7_oljvq"]
 [ext_resource type="AudioStream" uid="uid://byjlkwu3a7krs" path="res://audio/door.mp3" id="9_jdb3c"]
+[ext_resource type="AudioStream" uid="uid://df1m1y07bhx58" path="res://audio/no_key.mp3" id="10_qmbre"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_qv4wi"]
 a = Vector2(-266.5, 51)
-b = Vector2(-64.5, -56)
+b = Vector2(27.5, -112)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_es03t"]
 animations = [{
@@ -105,6 +106,10 @@ process_material = SubResource("ParticleProcessMaterial_qmbre")
 
 [node name="DoorSound" type="AudioStreamPlayer2D" parent="." unique_id=1307781223]
 stream = ExtResource("9_jdb3c")
+
+[node name="LockedDoorSound" type="AudioStreamPlayer2D" parent="." unique_id=1887696174]
+unique_name_in_owner = true
+stream = ExtResource("10_qmbre")
 
 [node name="Label" type="Label" parent="." unique_id=1249109273]
 unique_name_in_owner = true

@@ -15,7 +15,6 @@ extends CanvasLayer
 func _ready() -> void:
 	damage_overlay.hide()
 	warning_timer.wait_time = 0.5
-	warning_timer.timeout.connect(_on_warning_timer_timeout)
 	
 	var player = get_tree().get_first_node_in_group("player")
 	

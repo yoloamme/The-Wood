@@ -10,6 +10,7 @@ extends Node2D
 @onready var player_camera: Camera2D = $Player/Camera2D
 @onready var quest_label: Label = %QuestLabel
 @onready var controls_label: Label = %ControlsLabel
+@onready var health_ui: CanvasLayer = $HealthUI
 
 @onready var portal_sound: AudioStreamPlayer = %PortalSound
 @onready var landing_sound: AudioStreamPlayer = %LandingSound
@@ -17,6 +18,7 @@ extends Node2D
 func _ready() -> void:
 	quest_label.hide()
 	controls_label.hide()
+	health_ui.hide()
 	
 	if not play_intro:
 		intro_camera.enabled = false
@@ -25,6 +27,7 @@ func _ready() -> void:
 		player.show()
 		player.set_physics_process(true)
 		player.set_process_input(true)
+		health_ui.show()
 		
 		player_intro.hide()
 		portal.hide()
@@ -48,12 +51,15 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(0.3).timeout
 	player_intro.show()
+	player_intro.stop()
+	player_intro.frame = 0
 	player_intro.play("PlayerIntro")
 	
 	await get_tree().create_timer(0.6).timeout
 	landing_sound.play()
 	
 	await player_intro.animation_finished
+	
 	
 	player_intro.hide()
 	player.show()
@@ -73,6 +79,7 @@ func _ready() -> void:
 	
 	await tween.finished
 	
+	
 	player_camera.offset = intro_camera.offset
 	
 	
@@ -82,6 +89,7 @@ func _ready() -> void:
 	
 	player.set_physics_process(true)
 	player.set_process_input(true)
+	health_ui.show()
 	
 	
 
@@ -111,8 +119,18 @@ func show_quest_text() ->void:
 	tween.set_parallel(true)
 
 	tween.tween_property(quest_label, "modulate:a", 0.0, 0.8)
+	
+	await tween.finished
+	quest_label.hide()
+	await get_tree().create_timer(7.0).timeout
+	
+	tween = create_tween()
 	tween.tween_property(controls_label, "modulate:a", 0.0, 0.8)
 	
 	await tween.finished
 	quest_label.hide()
 	controls_label.hide()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().quit()

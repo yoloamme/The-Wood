@@ -15,8 +15,12 @@ damage_overlay = NodePath("DamageOverlay")
 
 [node name="Hearts" type="HBoxContainer" parent="." unique_id=1126811348]
 unique_name_in_owner = true
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = -1
+anchor_right = 0.19800001
+anchor_bottom = 0.105000004
+offset_right = -21.160034
+offset_bottom = -0.40000153
+scale = Vector2(0.7, 0.7)
 
 [node name="Heart" type="TextureRect" parent="Hearts" unique_id=2041073355]
 layout_mode = 2
@@ -32,9 +36,10 @@ texture = ExtResource("2_miivo")
 
 [node name="DamageOverlay" type="TextureRect" parent="." unique_id=1604533801]
 unique_name_in_owner = true
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 texture = ExtResource("5_miivo")
+metadata/_edit_use_anchors_ = true
 
 [node name="WarningTimer" type="Timer" parent="." unique_id=1977420574]
 unique_name_in_owner = true

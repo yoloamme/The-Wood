@@ -6,21 +6,23 @@
 absorbent = true
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_34h3h"]
-radius = 54.0
+radius = 48.0
 height = 143.75006
 
 [node name="Stone" type="RigidBody2D" unique_id=64569722]
 physics_material_override = SubResource("PhysicsMaterial_8wcve")
 lock_rotation = true
 continuous_cd = 2
+linear_damp = 2.0
+angular_damp = 3.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1836512925]
 z_index = 1
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_scu78")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1974462666]
 z_index = 1
-position = Vector2(0, 6)
+position = Vector2(-4, 5)
 scale = Vector2(1, 0.63999975)
 shape = SubResource("CapsuleShape2D_34h3h")

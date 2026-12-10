@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c6rdalbg1mrog" path="res://assets/bakground/foreground_plattform_short_03.png" id="1_twaly"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_es03t"]
-size = Vector2(15, 4)
+size = Vector2(15.719999, 1.52)
 
 [node name="Plattform" type="StaticBody2D" unique_id=604433791]
 scale = Vector2(25, 25)
@@ -14,5 +14,5 @@ scale = Vector2(0.013671874, 0.014160155)
 texture = ExtResource("1_twaly")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=141917634]
-position = Vector2(0.5, -1)
+position = Vector2(0.14000034, -2.24)
 shape = SubResource("RectangleShape2D_es03t")

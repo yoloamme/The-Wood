@@ -75,6 +75,7 @@ animation = &"attack"
 autoplay = "walking"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=71488873]
+visible = false
 shape = SubResource("CircleShape2D_07sqp")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1907912860]
@@ -104,6 +105,7 @@ theme_override_font_sizes/font_size = 45
 text = "[Left Click] Attack"
 
 [node name="DetactionArea" type="Area2D" parent="." unique_id=2023161026]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetactionArea" unique_id=1215445114]
 position = Vector2(-6, -50)
@@ -111,9 +113,17 @@ shape = SubResource("RectangleShape2D_07sqp")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=108454000]
 unique_name_in_owner = true
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1581580450]
 shape = SubResource("CircleShape2D_es03t")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=553707578]
+unique_name_in_owner = true
+visible = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DamageArea" unique_id=1435214984]
+shape = SubResource("CircleShape2D_07sqp")
 
 [node name="DetectionSound" type="AudioStreamPlayer2D" parent="." unique_id=479780412]
 unique_name_in_owner = true
@@ -123,11 +133,9 @@ stream = ExtResource("8_v8wf7")
 unique_name_in_owner = true
 stream = ExtResource("8_a3ti0")
 
-[node name="DamageArea" type="Area2D" parent="." unique_id=553707578]
+[node name="GroundPoint" type="RayCast2D" parent="." unique_id=1206518998]
 unique_name_in_owner = true
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="DamageArea" unique_id=1435214984]
-shape = SubResource("CircleShape2D_07sqp")
+target_position = Vector2(4, 200)
 
 [connection signal="body_entered" from="DetactionArea" to="." method="_on_detaction_area_body_entered"]
 [connection signal="body_exited" from="DetactionArea" to="." method="_on_detaction_area_body_exited"]

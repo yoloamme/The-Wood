@@ -16,6 +16,7 @@ var target: CharacterBody2D = null
 @onready var attack_label: Label = %AttackLabel
 @onready var detection_sound: AudioStreamPlayer2D = %DetectionSound
 @onready var attack_sound: AudioStreamPlayer2D = %AttackSound
+@onready var ground_point: RayCast2D = %GroundPoint
 
 
 var is_attacking := false
@@ -36,9 +37,15 @@ func take_damage(amount:int) -> void:
 		queue_free()
 
 
-
-
 func _process(delta: float) -> void:
+	ground_point.position.x = direction * 35
+	ground_point.force_raycast_update()
+	if not ground_point.is_colliding():
+		direction *=-1
+		position.x += direction * speed * delta
+		return
+		
+		
 	if target !=null and is_instance_valid(target):
 		var distance := target.global_position.x - global_position.x
 		
@@ -73,6 +80,8 @@ func _on_detaction_area_body_entered(body: Node2D) -> void:
 func _on_detaction_area_body_exited(body: Node2D) -> void:
 	if body == target:
 		target = null
+		start_x = position.x
+		direction = 1
 		detection_sound.stop()
 		attack_label.hide()
 

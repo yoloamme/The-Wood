@@ -58,3 +58,4 @@ shape = SubResource("RectangleShape2D_es03t")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MovingHPlattfor" unique_id=303672586]
 libraries/ = SubResource("AnimationLibrary_ptaa3")
 autoplay = &"moving_hortizontal"
+speed_scale = 0.744
