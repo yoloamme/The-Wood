@@ -42,6 +42,9 @@
 [ext_resource type="Texture2D" uid="uid://cajhveu7rvtly" path="res://assets/bakground/foreground_foreset_06.png" id="37_u2q30"]
 [ext_resource type="AudioStream" uid="uid://dtmfpf0rw8rvd" path="res://audio/landing.mp3" id="38_6a0ew"]
 [ext_resource type="PackedScene" uid="uid://bxlk53njl1w3l" path="res://scripts/ground_2.tscn" id="39_6a0ew"]
+[ext_resource type="Material" uid="uid://bs26esn6qxavc" path="res://firefly.tres" id="40_y4jsi"]
+[ext_resource type="Material" uid="uid://ivrxnuw8wda" path="res://firefly_2.tres" id="41_7k7m3"]
+[ext_resource type="Material" uid="uid://dqspxum5u5418" path="res://firefly_3.tres" id="42_532hq"]
 [ext_resource type="PackedScene" uid="uid://dcpohvdo7t82" path="res://scripts/key.tscn" id="42_dfsjo"]
 [ext_resource type="PackedScene" uid="uid://cngtdqef8nckp" path="res://scripts/health_ui.tscn" id="43_ghg0i"]
 
@@ -143,24 +146,6 @@ _data = {
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xrwxo"]
 blend_mode = 1
 
-[sub_resource type="Gradient" id="Gradient_ywhai"]
-offsets = PackedFloat32Array(0, 0.21132898, 0.40958604, 0.7254902, 1)
-colors = PackedColorArray(0.9490196, 0.68235296, 0, 1, 0.9882353, 0.9607843, 0, 1, 0.9503612, 1, 0.0263158, 1, 0.9490196, 1, 0, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_71rym"]
-gradient = SubResource("Gradient_ywhai")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_es03t"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(150, 80, 0)
-initial_velocity_min = 2.0
-initial_velocity_max = 8.0
-gravity = Vector3(0, 0, 0)
-scale_min = 0.08
-scale_max = 0.17999999
-color_ramp = SubResource("GradientTexture1D_71rym")
-
 [node name="SideWayLevel_01" type="Node2D" unique_id=1498431791]
 script = ExtResource("1_bkg8l")
 play_intro = true
@@ -248,7 +233,7 @@ texture = ExtResource("9_nkero")
 position = Vector2(0.91999996, -0.16000003)
 
 [node name="Plattform9" parent="Plattformar" unique_id=1586655318 instance=ExtResource("4_l5f2g")]
-position = Vector2(13093, 460)
+position = Vector2(12528, 448)
 scale = Vector2(20, 20)
 
 [node name="Sprite2D" parent="Plattformar/Plattform9" index="0" unique_id=1733576947]
@@ -271,7 +256,7 @@ position = Vector2(0.91999996, -0.16000003)
 position = Vector2(7675, 1174.9999)
 
 [node name="Plattform6" parent="Plattformar" unique_id=1030041749 instance=ExtResource("4_l5f2g")]
-position = Vector2(12710, 664)
+position = Vector2(13055, 580)
 
 [node name="Plattform8" parent="Plattformar" unique_id=1604276621 instance=ExtResource("4_l5f2g")]
 position = Vector2(12807.999, 39)
@@ -373,7 +358,7 @@ texture = ExtResource("6_eepeh")
 position = Vector2(18338, 397)
 
 [node name="Key" parent="." unique_id=1756412460 instance=ExtResource("42_dfsjo")]
-position = Vector2(12720, 725)
+position = Vector2(13065, 668)
 scale = Vector2(0.5, 0.5)
 
 [node name="GameOver" parent="." unique_id=1807030393 instance=ExtResource("6_7rdgl")]
@@ -449,21 +434,23 @@ text = "A/D - Move left/ rigght                                                 
 Left Click - Attack                                                                E - Interact
 Space -Jump Boost                                                             F - Push Boost"
 
-[node name="ForesetSound" type="AudioStreamPlayer" parent="." unique_id=2103396111]
+[node name="Sound" type="Node2D" parent="." unique_id=571723592]
+
+[node name="ForesetSound" type="AudioStreamPlayer" parent="Sound" unique_id=2103396111]
 stream = ExtResource("25_u1ugp")
+volume_db = -10.0
+autoplay = true
+
+[node name="BakgroundMusic" type="AudioStreamPlayer" parent="Sound" unique_id=1462580711]
+stream = ExtResource("26_hwkdi")
 volume_db = -15.0
 autoplay = true
 
-[node name="BakgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1462580711]
-stream = ExtResource("26_hwkdi")
-pitch_scale = 0.35
-autoplay = true
-
-[node name="PortalSound" type="AudioStreamPlayer" parent="." unique_id=145291314]
+[node name="PortalSound" type="AudioStreamPlayer" parent="Sound" unique_id=145291314]
 unique_name_in_owner = true
 stream = ExtResource("37_40w5t")
 
-[node name="LandingSound" type="AudioStreamPlayer" parent="." unique_id=1425616584]
+[node name="LandingSound" type="AudioStreamPlayer" parent="Sound" unique_id=1425616584]
 unique_name_in_owner = true
 stream = ExtResource("38_6a0ew")
 
@@ -590,7 +577,7 @@ position = Vector2(1283, 729)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("40_y4jsi")
 
 [node name="FireFlys2" type="GPUParticles2D" parent="Decorations" unique_id=609732120]
 material = SubResource("CanvasItemMaterial_xrwxo")
@@ -598,7 +585,7 @@ position = Vector2(11653, 797)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("41_7k7m3")
 
 [node name="FireFlys3" type="GPUParticles2D" parent="Decorations" unique_id=2081955137]
 material = SubResource("CanvasItemMaterial_xrwxo")
@@ -606,15 +593,16 @@ position = Vector2(3036, 1042)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("40_y4jsi")
 
 [node name="FireFlys4" type="GPUParticles2D" parent="Decorations" unique_id=80381035]
+modulate = Color(1, 0.6745098, 0.7176471, 1)
 material = SubResource("CanvasItemMaterial_xrwxo")
 position = Vector2(11088, 288)
-amount = 12
+amount = 20
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("42_532hq")
 
 [node name="FireFlys12" type="GPUParticles2D" parent="Decorations" unique_id=427867466]
 material = SubResource("CanvasItemMaterial_xrwxo")
@@ -622,7 +610,7 @@ position = Vector2(15685, 697)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("41_7k7m3")
 
 [node name="FireFlys13" type="GPUParticles2D" parent="Decorations" unique_id=1922913994]
 material = SubResource("CanvasItemMaterial_xrwxo")
@@ -630,7 +618,7 @@ position = Vector2(17481, 761)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("41_7k7m3")
 
 [node name="FireFlys14" type="GPUParticles2D" parent="Decorations" unique_id=1173566194]
 material = SubResource("CanvasItemMaterial_xrwxo")
@@ -638,15 +626,15 @@ position = Vector2(17120, 1073)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("42_532hq")
 
 [node name="FireFlys5" type="GPUParticles2D" parent="Decorations" unique_id=1138926239]
 material = SubResource("CanvasItemMaterial_xrwxo")
-position = Vector2(-368, 628)
+position = Vector2(-265, 722)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("40_y4jsi")
 
 [node name="FireFlys6" type="GPUParticles2D" parent="Decorations" unique_id=1719540465]
 material = SubResource("CanvasItemMaterial_xrwxo")
@@ -654,7 +642,16 @@ position = Vector2(8818, 647)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("41_7k7m3")
+
+[node name="FireFlys17" type="GPUParticles2D" parent="Decorations" unique_id=113684365]
+modulate = Color(0.90588236, 0.4392157, 1, 1)
+material = SubResource("CanvasItemMaterial_xrwxo")
+position = Vector2(7753, 1086)
+amount = 25
+texture = ExtResource("18_71i6n")
+lifetime = 5.0
+process_material = ExtResource("42_532hq")
 
 [node name="Fireflys" parent="Decorations" unique_id=1300586594 instance=ExtResource("17_qb6ud")]
 position = Vector2(810, 521)
@@ -708,7 +705,7 @@ position = Vector2(3323, 833)
 modulate = Color(1, 1, 0.14901961, 1)
 
 [node name="Butterfly14" parent="Decorations" unique_id=1807240306 instance=ExtResource("13_eepeh")]
-position = Vector2(12793, 308)
+position = Vector2(12228, 296)
 
 [node name="AnimatedSprite2D" parent="Decorations/Butterfly14" index="0" unique_id=1662209944]
 modulate = Color(1, 1, 0.14901961, 1)
@@ -728,23 +725,24 @@ position = Vector2(4142, 1072)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("40_y4jsi")
 
 [node name="FireFlys8" type="GPUParticles2D" parent="Decorations" unique_id=353673094]
 material = SubResource("CanvasItemMaterial_xrwxo")
 position = Vector2(6602, 1064)
-amount = 12
+amount = 30
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("41_7k7m3")
 
 [node name="FireFlys15" type="GPUParticles2D" parent="Decorations" unique_id=105120763]
+modulate = Color(0.6901961, 0.5686275, 1, 1)
 material = SubResource("CanvasItemMaterial_xrwxo")
 position = Vector2(4831, 739)
-amount = 12
+amount = 25
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("42_532hq")
 
 [node name="Mushroom5" parent="Decorations" unique_id=1722235889 instance=ExtResource("9_10xrc")]
 z_index = 2
@@ -786,7 +784,7 @@ position = Vector2(14114, 708)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("40_y4jsi")
 
 [node name="Butterfly6" parent="Decorations" unique_id=1398331013 instance=ExtResource("13_eepeh")]
 position = Vector2(7657, 662)
@@ -810,15 +808,15 @@ position = Vector2(10128, 532.99994)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("41_7k7m3")
 
 [node name="FireFlys11" type="GPUParticles2D" parent="Decorations" unique_id=702466838]
 material = SubResource("CanvasItemMaterial_xrwxo")
-position = Vector2(12631, 558)
+position = Vector2(12976, 474)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("40_y4jsi")
 
 [node name="FireFlys16" type="GPUParticles2D" parent="Decorations" unique_id=459245783]
 material = SubResource("CanvasItemMaterial_xrwxo")
@@ -826,13 +824,13 @@ position = Vector2(12927, -83)
 amount = 12
 texture = ExtResource("18_71i6n")
 lifetime = 5.0
-process_material = SubResource("ParticleProcessMaterial_es03t")
+process_material = ExtResource("42_532hq")
 
 [node name="Butterfly8" parent="Decorations" unique_id=493535685 instance=ExtResource("13_eepeh")]
 position = Vector2(11518, 439.00006)
 
 [node name="Butterfly9" parent="Decorations" unique_id=1331048122 instance=ExtResource("13_eepeh")]
-position = Vector2(12825, 775.99994)
+position = Vector2(13170, 691.99994)
 
 [node name="AnimatedSprite2D" parent="Decorations/Butterfly9" index="0" unique_id=1662209944]
 modulate = Color(1, 1, 0.36078432, 1)
@@ -857,12 +855,21 @@ position = Vector2(12974, 77.00006)
 [node name="AnimatedSprite2D" parent="Decorations/ButteflyYellow10" index="0" unique_id=1662209944]
 modulate = Color(5.4869056e-06, 0.6556997, 0.82157165, 1)
 
+[node name="ButteflyYellow14" parent="Decorations" unique_id=394861179 instance=ExtResource("19_ywhai")]
+position = Vector2(8151, 795)
+
+[node name="AnimatedSprite2D" parent="Decorations/ButteflyYellow14" index="0" unique_id=1662209944]
+modulate = Color(5.4869056e-06, 0.6556997, 0.82157165, 1)
+
 [node name="ButteflyYellow9" parent="Decorations" unique_id=1474718369 instance=ExtResource("19_ywhai")]
-position = Vector2(13544, 576)
+position = Vector2(13250, 494)
 
 [node name="AnimatedSprite2D" parent="Decorations/ButteflyYellow9" index="0" unique_id=1662209944]
 modulate = Color(1, 0.26666668, 1, 1)
-flip_h = true
+frame_progress = 0.13562019
+
+[node name="AnimationPlayer" parent="Decorations/ButteflyYellow9" index="1" unique_id=1388574920]
+speed_scale = 2.0
 
 [node name="Butterfly_pink" parent="Decorations" unique_id=954744363 instance=ExtResource("11_fwf0j")]
 position = Vector2(9486, 379)
@@ -1028,6 +1035,7 @@ show_attack_hint = false
 [editable path="Decorations/Butterfly13"]
 [editable path="Decorations/ButteflyYellow6"]
 [editable path="Decorations/ButteflyYellow10"]
+[editable path="Decorations/ButteflyYellow14"]
 [editable path="Decorations/ButteflyYellow9"]
 [editable path="Decorations/Butterfly_pink"]
 [editable path="Decorations/Butterfly_pink2"]

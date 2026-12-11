@@ -1,10 +1,56 @@
 [gd_scene format=3 uid="uid://u7pys48y8b15"]
 
 [ext_resource type="Theme" uid="uid://duojd3shd1jhj" path="res://forest_theme.tres" id="1_u6rhe"]
-[ext_resource type="Script" uid="uid://r86tjb6hiiwx" path="res://scripts/start_menu.gd" id="2_2crrk"]
+[ext_resource type="Script" uid="uid://bvhff4080hsmj" path="res://scripts/level_complete.gd" id="2_fj6xe"]
 [ext_resource type="Texture2D" uid="uid://brwk3w3rp2qqa" path="res://assets/bakground/main.png" id="3_x4unx"]
 [ext_resource type="StyleBox" uid="uid://fomel2owfc44" path="res://panel.tres" id="4_fj6xe"]
 [ext_resource type="AudioStream" uid="uid://dq2nvk4jnv6cs" path="res://audio/levelComp.mp3" id="5_2crrk"]
+[ext_resource type="Theme" uid="uid://cuvs2vhebgar4" path="res://new_theme.tres" id="5_x4unx"]
+[ext_resource type="Texture2D" uid="uid://dhyw5yj045nse" path="res://assets/fyrkant.png" id="7_fj6xe"]
+
+[sub_resource type="Gradient" id="Gradient_fj6xe"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.19825707, 0.3769063, 0.5969499, 0.7668845, 1)
+colors = PackedColorArray(1, 1, 0, 1, 1, 0, 0, 1, 0.93333334, 0, 1, 1, 0.05882353, 0, 1, 1, 0, 0.9779983, 0.9228552, 1, 0, 0.99215686, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7i4a8"]
+gradient = SubResource("Gradient_fj6xe")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pfwr5"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(920, 10, 1)
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 100.0
+initial_velocity_max = 250.0
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+gravity = Vector3(0, 80, 0)
+scale_min = 0.01
+scale_max = 0.089999996
+color_initial_ramp = SubResource("GradientTexture1D_7i4a8")
+
+[sub_resource type="Gradient" id="Gradient_x4unx"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.19825707, 0.3769063, 0.5969499, 0.7668845, 1)
+colors = PackedColorArray(1, 1, 0, 1, 1, 0.42745098, 0, 1, 0.93333334, 0.43529412, 1, 1, 0.05882353, 0.1882353, 1, 1, 0, 0.9779983, 0.9228552, 1, 0.63797134, 0.9357977, 0.4922315, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kegan"]
+gradient = SubResource("Gradient_x4unx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_es03t"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 50.0
+initial_velocity_max = 200.0
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+gravity = Vector3(0, 80, 0)
+scale_min = 0.01
+scale_max = 0.049999997
+color_initial_ramp = SubResource("GradientTexture1D_kegan")
 
 [node name="LevelComplete" type="Control" unique_id=1293025595]
 layout_mode = 3
@@ -14,7 +60,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_u6rhe")
-script = ExtResource("2_2crrk")
+script = ExtResource("2_fj6xe")
 
 [node name="Bakground" type="TextureRect" parent="." unique_id=2035393102]
 layout_mode = 1
@@ -28,14 +74,13 @@ texture = ExtResource("3_x4unx")
 [node name="Panel" type="Panel" parent="." unique_id=971459232]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.17300001
-anchor_top = 0.18100001
-anchor_right = 0.83000004
-anchor_bottom = 0.83100003
-offset_left = 372.84
-offset_top = -43.48001
-offset_right = -414.6001
-offset_bottom = -178.48004
+anchor_left = 0.018000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 736.44
+offset_top = 278.0
+offset_right = -788.0
+offset_bottom = -370.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("4_fj6xe")
@@ -55,20 +100,23 @@ text = "LEVEL COMPLETE"
 
 [node name="Controls" type="VBoxContainer" parent="Panel" unique_id=458968838]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -118.0
-offset_top = -187.0
-offset_right = 118.0
+anchor_bottom = 0.5
+offset_left = -133.0
+offset_top = -78.0
+offset_right = 133.0
+offset_bottom = 78.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+theme = ExtResource("5_x4unx")
 theme_override_constants/separation = 4
 
 [node name="Label" type="Label" parent="Panel/Controls" unique_id=908588963]
 layout_mode = 2
+size_flags_vertical = 0
 text = "You made it through the Forest!"
 
 [node name="MoveLabel" type="Label" parent="Panel/Controls" unique_id=411531140]
@@ -94,56 +142,131 @@ text = "E - Interact / Open doors
 
 [node name="NextLevelButton" type="Button" parent="Panel" unique_id=1219835937]
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -69.0
-offset_top = -100.5
-offset_right = -2.0
-offset_bottom = -67.5
-grow_horizontal = 0
+offset_left = -145.0
+offset_top = -16.5
+offset_right = 140.0
+offset_bottom = 16.5
+grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_u6rhe")
+theme = ExtResource("5_x4unx")
 text = "Next"
 
 [node name="ExitButton" type="Button" parent="Panel" unique_id=419432128]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -2.0
-offset_top = -100.5
-offset_right = 61.0
-offset_bottom = -67.5
-grow_vertical = 2
-theme = ExtResource("1_u6rhe")
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -67.0
+offset_top = -33.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("5_x4unx")
 text = "EXIT
 "
 
 [node name="MainMenuButton" type="Button" parent="Panel" unique_id=1748585526]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.395
-anchor_right = 0.5
-anchor_bottom = 0.395
-offset_left = -69.0
-offset_top = 45.03499
-offset_right = 49.0
-offset_bottom = 78.03499
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_u6rhe")
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 109.0
+grow_vertical = 0
+theme = ExtResource("5_x4unx")
 text = "Main Menu
 "
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=865582050]
 stream = ExtResource("5_2crrk")
+volume_db = -10.695
+pitch_scale = 0.77
 autoplay = true
 
-[connection signal="pressed" from="Panel/NextLevelButton" to="." method="_on_play_button_pressed"]
+[node name="Falldown" type="GPUParticles2D" parent="." unique_id=1049354587]
+position = Vector2(936, 21)
+amount = 250
+texture = ExtResource("7_fj6xe")
+lifetime = 3.0
+process_material = SubResource("ParticleProcessMaterial_pfwr5")
+
+[node name="Explotion" type="GPUParticles2D" parent="." unique_id=913948156]
+position = Vector2(316, 835)
+emitting = false
+amount = 250
+texture = ExtResource("7_fj6xe")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
+[node name="Explotion2" type="GPUParticles2D" parent="." unique_id=1372283046]
+position = Vector2(519, 283)
+emitting = false
+amount = 250
+texture = ExtResource("7_fj6xe")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
+[node name="Explotion3" type="GPUParticles2D" parent="." unique_id=308110734]
+position = Vector2(1448, 231)
+emitting = false
+amount = 250
+texture = ExtResource("7_fj6xe")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
+[node name="Explotion4" type="GPUParticles2D" parent="." unique_id=56335293]
+position = Vector2(1502, 832)
+emitting = false
+amount = 250
+texture = ExtResource("7_fj6xe")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
+[node name="Explotion5" type="GPUParticles2D" parent="." unique_id=2115877650]
+position = Vector2(889, 858)
+emitting = false
+amount = 250
+texture = ExtResource("7_fj6xe")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
+[node name="Explotion6" type="GPUParticles2D" parent="." unique_id=583711630]
+position = Vector2(957, 198)
+emitting = false
+amount = 250
+texture = ExtResource("7_fj6xe")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
+[node name="Explotion7" type="GPUParticles2D" parent="." unique_id=92609546]
+position = Vector2(1447, 512)
+emitting = false
+amount = 250
+texture = ExtResource("7_fj6xe")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_es03t")
+
 [connection signal="pressed" from="Panel/NextLevelButton" to="." method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="Panel/NextLevelButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Panel/ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="Panel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

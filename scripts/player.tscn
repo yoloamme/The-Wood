@@ -304,7 +304,7 @@ one_shot = true
 [node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=741874085]
 unique_name_in_owner = true
 stream = ExtResource("59_6r8a4")
-pitch_scale = 2.0
+volume_db = 2.0
 parameters/looping = true
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1952862583]

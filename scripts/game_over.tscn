@@ -84,5 +84,6 @@ text = "Meny"
 [node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=1584803141]
 unique_name_in_owner = true
 stream = ExtResource("3_22jqj")
+volume_db = -4.794
 
 [connection signal="pressed" from="Control/ColorRect/Panel/VBoxContainer/MenyButton" to="." method="_on_meny_button_pressed"]
